@@ -1,0 +1,54 @@
+{
+  "project_info": {
+    "project_number": "102353825177",
+    "project_id": "kanflow-4d682",
+    "storage_bucket": "kanflow-4d682.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:102353825177:android:b9ab5ba3448e75b73ab708",
+        "android_client_info": {
+          "package_name": "com.example.kan_flow"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "102353825177-e06ooacu1psdej3m23i5cuk646js0a75.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.kan_flow",
+            "certificate_hash": "9db1c9d84596be0528dff8fb0ac6ec98ea57a194"
+          }
+        },
+        {
+          "client_id": "102353825177-ubknebb030thptkrm1s22qth1fik05ol.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAkSYDfx-5DZFRau8JTsNUS0hrApO93AXg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "102353825177-ubknebb030thptkrm1s22qth1fik05ol.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "102353825177-vpnr63ko86i5l6alchdg33h1vpot1t13.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.kanFlow"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

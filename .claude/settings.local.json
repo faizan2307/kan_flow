@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(grep -n 'class _$TaskEntity\\\\|==' /Users/faizan/StudioProjects/kan_flow/lib/features/board/domain/entities/task_entity.freezed.dart)",
+      "Bash(flutter --version)",
+      "Bash(flutter devices *)",
+      "Bash(flutter analyze *)",
+      "Bash(flutter emulators *)",
+      "Bash(adb -s emulator-5554 shell pm list packages)",
+      "Bash(find $HOME/Library/Android/sdk/platform-tools -maxdepth 1 -iname adb 2>/dev/null; which flutter)",
+      "Bash(nohup flutter run -d emulator-5554)",
+      "Bash(echo \"started with pid $!\")",
+      "Bash(pkill -f \"flutter run -d emulator-5554\")",
+      "Bash(flutter run *)"
+    ]
+  }
+}
