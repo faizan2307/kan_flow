@@ -26,6 +26,13 @@ class BoardColumnWidget extends StatelessWidget {
   final void Function(TaskEntity task) onDeleteTask;
   final void Function(TaskEntity task) onOpenTask;
 
+  /// Optional "is this task dimmed" predicate (e.g. a "my tasks" filter).
+  /// Dimming rather than removing keeps every task in place — dropzone
+  /// positions are indices into this SAME list the move use case reasons
+  /// about, so filtering the list out from under drag-and-drop would
+  /// silently compute wrong order indexes.
+  final bool Function(TaskEntity task)? isDimmed;
+
   const BoardColumnWidget({
     super.key,
     required this.column,
@@ -33,6 +40,7 @@ class BoardColumnWidget extends StatelessWidget {
     required this.onAddTask,
     required this.onDeleteTask,
     required this.onOpenTask,
+    this.isDimmed,
   });
 
   Color get _accent {
@@ -132,10 +140,15 @@ class BoardColumnWidget extends StatelessWidget {
                                 ),
                               )
                                   : null,
-                              child: TaskCardWidget(
-                                task: task,
-                                onDelete: () => onDeleteTask(task),
-                                onTap: () => onOpenTask(task),
+                              child: Opacity(
+                                opacity: (isDimmed?.call(task) ?? false)
+                                    ? 0.35
+                                    : 1.0,
+                                child: TaskCardWidget(
+                                  task: task,
+                                  onDelete: () => onDeleteTask(task),
+                                  onTap: () => onOpenTask(task),
+                                ),
                               ),
                             );
                           },

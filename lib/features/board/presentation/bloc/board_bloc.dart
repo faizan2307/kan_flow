@@ -9,14 +9,18 @@ import '../../../notifications/domain/notifications_domain.dart';
 import '../../../projects/domain/entities/project_entity.dart';
 
 import '../../../projects/domain/usecases/add_member_usecase.dart';
-import '../../../projects/domain/usecases/assign_task.dart';
+import '../../domain/usecases/assign_task.dart';
 import '../../../projects/domain/usecases/remove_member.dart';
 import '../../../projects/domain/usecases/watch_project.dart';
-import '../../../projects/presentation/bloc/board_event.dart';
+import 'board_event.dart';
 import '../../domain/entities/board_entity.dart';
+import '../../domain/usecases/create_column.dart';
 import '../../domain/usecases/create_task.dart';
+import '../../domain/usecases/delete_column.dart';
 import '../../domain/usecases/delete_task.dart';
 import '../../domain/usecases/move_task.dart';
+import '../../domain/usecases/rename_column.dart';
+import '../../domain/usecases/update_task.dart';
 import '../../domain/usecases/watch_board.dart';
 import 'board_state.dart';
 
@@ -34,11 +38,15 @@ class BoardBloc extends Bloc<BoardEvent, BoardState> {
   final WatchBoardUseCase _watchBoard;
   final WatchProjectUseCase _watchProject;
   final CreateTaskUseCase _createTask;
+  final UpdateTaskUseCase _updateTask;
   final MoveTaskUseCase _moveTask;
   final DeleteTaskUseCase _deleteTask;
   final AssignTaskUseCase _assignTask;
   final AddMemberUseCase _addMember;
   final RemoveMemberUseCase _removeMember;
+  final CreateColumnUseCase _createColumn;
+  final RenameColumnUseCase _renameColumn;
+  final DeleteColumnUseCase _deleteColumn;
   final String projectId;
   final UserEntity currentUser;
   final CreateNotificationUseCase _createNotification;
@@ -54,11 +62,15 @@ class BoardBloc extends Bloc<BoardEvent, BoardState> {
     required this._watchBoard,
     required this._watchProject,
     required this._createTask,
+    required this._updateTask,
     required this._moveTask,
     required this._deleteTask,
     required this._assignTask,
     required this._addMember,
     required this._removeMember,
+    required this._createColumn,
+    required this._renameColumn,
+    required this._deleteColumn,
     required this.projectId,
     required this.currentUser,
     required this._createNotification,
@@ -68,10 +80,14 @@ class BoardBloc extends Bloc<BoardEvent, BoardState> {
     on<BoardProjectUpdated>(_onProjectUpdated);
     on<BoardTaskDropped>(_onTaskDropped);
     on<BoardCreateTaskRequested>(_onCreateTaskRequested);
+    on<BoardUpdateTaskRequested>(_onUpdateTaskRequested);
     on<BoardDeleteTaskRequested>(_onDeleteTaskRequested);
     on<BoardAssignTaskRequested>(_onAssignTaskRequested);
     on<BoardAddMemberRequested>(_onAddMemberRequested);
     on<BoardRemoveMemberRequested>(_onRemoveMemberRequested);
+    on<BoardCreateColumnRequested>(_onCreateColumnRequested);
+    on<BoardRenameColumnRequested>(_onRenameColumnRequested);
+    on<BoardDeleteColumnRequested>(_onDeleteColumnRequested);
     on<BoardActionErrorCleared>(_onActionErrorCleared);
   }
 
@@ -165,6 +181,31 @@ class BoardBloc extends Bloc<BoardEvent, BoardState> {
         priority: event.priority,
         dueDate: event.dueDate,
         createdById: currentUser.id,
+      ),
+    );
+    result.fold(
+      (f) => _setActionError(emit, f.message),
+      (_) => _setActionInProgress(emit, false),
+    );
+  }
+
+  Future<void> _onUpdateTaskRequested(
+    BoardUpdateTaskRequested event,
+    Emitter<BoardState> emit,
+  ) async {
+    final s = state;
+    if (s is! BoardLoaded) return;
+
+    _setActionInProgress(emit, true);
+
+    final result = await _updateTask(
+      UpdateTaskParams(
+        board: s.board,
+        taskId: event.taskId,
+        title: event.title,
+        description: event.description,
+        priority: event.priority,
+        dueDate: event.dueDate,
       ),
     );
     result.fold(
@@ -269,6 +310,61 @@ class BoardBloc extends Bloc<BoardEvent, BoardState> {
         member: event.member,
         requestedByUserId: currentUser.id,
       ),
+    );
+    result.fold((f) => _setActionError(emit, f.message), (_) {});
+  }
+
+  // ──────────────────────────────────────────────────────────────
+  // COLUMN MANAGEMENT
+  // ──────────────────────────────────────────────────────────────
+
+  Future<void> _onCreateColumnRequested(
+    BoardCreateColumnRequested event,
+    Emitter<BoardState> emit,
+  ) async {
+    final s = state;
+    if (s is! BoardLoaded) return;
+
+    _setActionInProgress(emit, true);
+    final result = await _createColumn(
+      CreateColumnParams(
+        board: s.board,
+        name: event.name,
+        colorHex: event.colorHex,
+      ),
+    );
+    result.fold(
+      (f) => _setActionError(emit, f.message),
+      (_) => _setActionInProgress(emit, false),
+    );
+  }
+
+  Future<void> _onRenameColumnRequested(
+    BoardRenameColumnRequested event,
+    Emitter<BoardState> emit,
+  ) async {
+    final s = state;
+    if (s is! BoardLoaded) return;
+
+    final result = await _renameColumn(
+      RenameColumnParams(
+        board: s.board,
+        columnId: event.columnId,
+        name: event.name,
+      ),
+    );
+    result.fold((f) => _setActionError(emit, f.message), (_) {});
+  }
+
+  Future<void> _onDeleteColumnRequested(
+    BoardDeleteColumnRequested event,
+    Emitter<BoardState> emit,
+  ) async {
+    final s = state;
+    if (s is! BoardLoaded) return;
+
+    final result = await _deleteColumn(
+      DeleteColumnParams(board: s.board, columnId: event.columnId),
     );
     result.fold((f) => _setActionError(emit, f.message), (_) {});
   }

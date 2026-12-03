@@ -1,0 +1,131 @@
+rules_version = '2';
+
+// ============================================================================
+// KanFlow — Firestore security rules
+// ============================================================================
+// There is no backend server in this project (deliberately — see README):
+// every read and write the app makes goes straight from the client to
+// Firestore using the signed-in user's ID token. These rules are therefore
+// the ONLY access control the app has; the client-side checks in the domain
+// layer (ProjectRole.canEditTasks, canManageMembers, etc.) are UX affordances
+// only and must never be relied on for security.
+//
+// Data model this mirrors (see lib/features/*/data/models):
+//   /users/{uid}
+//   /projects/{projectId}
+//     .memberIds: string[]            (uids — arrayContains-queried)
+//     .members: { userId, role, ... }[]
+//     .ownerId: string
+//     /columns/{columnId}
+//     /tasks/{taskId}
+//     /notifications/{notificationId}   -- NOT used; notifications live
+//                                           under /users/{uid}/notifications
+//   /users/{uid}/notifications/{notificationId}
+// ============================================================================
+
+function signedIn() {
+  return request.auth != null;
+}
+
+function isSelf(uid) {
+  return signedIn() && request.auth.uid == uid;
+}
+
+function project(projectId) {
+  return get(/databases/$(database)/documents/projects/$(projectId)).data;
+}
+
+function isProjectMember(projectId) {
+  return signedIn() &&
+    request.auth.uid in project(projectId).memberIds;
+}
+
+// Role lookup: `members` is a list of maps ({userId, role, ...}); Firestore
+// rules can't index into a list by a field value directly, so this scans it.
+// Project member lists are small (a handful to a few dozen), so this is
+// cheap in practice.
+function roleInProject(projectId, uid) {
+  let members = project(projectId).members;
+  return members.filter(m => m.userId == uid)[0].role;
+}
+
+function canManageMembers(projectId) {
+  let role = roleInProject(projectId, request.auth.uid);
+  return role == 'owner' || role == 'admin';
+}
+
+function isProjectOwner(projectId) {
+  return signedIn() && project(projectId).ownerId == request.auth.uid;
+}
+
+match /databases/{database}/documents {
+
+  // ── USERS ────────────────────────────────────────────────────────────
+  // Every signed-in user can READ any profile: the app needs this for the
+  // "add member by email" lookup and for showing assignee names/avatars.
+  // Only the owner can write their own doc (bootstrapped on first sign-in
+  // by AuthRemoteDataSourceImpl / signOut clearing their own fcmToken).
+  match /users/{uid} {
+    allow read: if signedIn();
+    allow create: if isSelf(uid);
+    allow update: if isSelf(uid);
+    allow delete: if false;
+
+    // A user's own notification feed.
+    match /notifications/{notificationId} {
+      // Only the feed owner reads it or marks their own items read.
+      allow read: if isSelf(uid);
+      allow update: if isSelf(uid) &&
+        request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(['isRead']);
+      // Any other signed-in user may WRITE a new notification into this
+      // feed (that's how assigning a task notifies its assignee) — but
+      // never edit or delete an existing one, and never write into their
+      // own feed with someone else's identity spoofed as sender data
+      // (this project keeps notifications free of a `senderId` field, so
+      // there's nothing to spoof; add a check here if that changes).
+      allow create: if signedIn();
+      allow delete: if false;
+    }
+  }
+
+  // ── PROJECTS ─────────────────────────────────────────────────────────
+  match /projects/{projectId} {
+    allow read: if signedIn() && request.auth.uid in resource.data.memberIds;
+
+    allow create: if signedIn() &&
+      request.resource.data.ownerId == request.auth.uid &&
+      request.resource.data.memberIds == [request.auth.uid];
+
+    // Member/role changes (add/remove member) and plain field edits
+    // (name/description/color) both land here; the domain layer already
+    // decided WHICH kind of update this is, so the rule just checks that
+    // whoever is asking is allowed to touch member management at all, or
+    // is at least a member for a metadata edit.
+    allow update: if signedIn() && (
+      canManageMembers(projectId) ||
+      // Any current member may update taskCount (bumped by the client on
+      // task create/delete) and updatedAt without being an admin.
+      (isProjectMember(projectId) &&
+        request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(['taskCount', 'updatedAt'])) ||
+      // Leaving a project removes only yourself.
+      (isProjectMember(projectId) &&
+        request.resource.data.memberIds == resource.data.memberIds.removeAll([request.auth.uid]))
+    );
+
+    allow delete: if isProjectOwner(projectId);
+
+    // ── COLUMNS ──
+    match /columns/{columnId} {
+      allow read: if isProjectMember(projectId);
+      allow write: if isProjectMember(projectId);
+    }
+
+    // ── TASKS ──
+    match /tasks/{taskId} {
+      allow read: if isProjectMember(projectId);
+      allow write: if isProjectMember(projectId);
+    }
+  }
+}

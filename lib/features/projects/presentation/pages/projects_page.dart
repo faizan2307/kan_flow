@@ -4,11 +4,14 @@ import 'package:go_router/go_router.dart';
 import 'package:kan_flow/features/projects/presentation/bloc/projects_bloc.dart';
 import 'package:kan_flow/features/projects/presentation/bloc/projects_state.dart';
 import 'package:kan_flow/features/projects/presentation/pages/widgets/create_project_sheet.dart';
+import 'package:kan_flow/features/projects/presentation/pages/widgets/edit_project_sheet.dart';
 import 'package:kan_flow/features/projects/presentation/pages/widgets/project_card.dart';
 
+import '../../../../core/theme/theme_cubit.dart';
 import '../../../auth/presentation/bloc/auth_bloc.dart';
 import '../../../auth/presentation/bloc/auth_event.dart';
 import '../../../notifications/presentation/widgets/notification_widgets.dart';
+import '../../domain/entities/project_entity.dart';
 import '../bloc/projects_event.dart';
 
 /// The real /home — a live list of the user's projects.
@@ -27,7 +30,17 @@ class ProjectsPage extends StatelessWidget {
         title: const Text('My Projects'),
         actions: [
           const NotificationBell(),
-
+          BlocBuilder<ThemeCubit, ThemeMode>(
+            builder: (context, mode) => IconButton(
+              tooltip: 'Toggle theme (currently ${mode.name})',
+              icon: Icon(switch (mode) {
+                ThemeMode.light => Icons.light_mode_outlined,
+                ThemeMode.dark => Icons.dark_mode_outlined,
+                ThemeMode.system => Icons.brightness_auto_outlined,
+              }),
+              onPressed: () => context.read<ThemeCubit>().cycle(),
+            ),
+          ),
           IconButton(
             tooltip: 'Sign out',
             icon: const Icon(Icons.logout),
@@ -77,7 +90,7 @@ class ProjectsPage extends StatelessWidget {
                       child: ListView.separated(
                         padding: const EdgeInsets.fromLTRB(16, 16, 16, 96),
                         itemCount: projects.length,
-                        separatorBuilder: (_, __) => const SizedBox(height: 12),
+                        separatorBuilder: (_, _) => const SizedBox(height: 12),
                         itemBuilder: (context, index) {
                           final project = projects[index];
                           return ProjectCard(
@@ -87,7 +100,7 @@ class ProjectsPage extends StatelessWidget {
                                 .currentUser
                                 .id,
                             onDelete: () => _confirmDelete(context, project),
-
+                            onEdit: () => _openEditSheet(context, project),
                             onTap: () => context.push(
                               '/board/${project.id}',
                               extra: project.name,
@@ -126,7 +139,20 @@ class ProjectsPage extends StatelessWidget {
     );
   }
 
-  void _confirmDelete(BuildContext context, project) {
+  void _openEditSheet(BuildContext context, ProjectEntity project) {
+    final bloc = context.read<ProjectsBloc>();
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      useSafeArea: true,
+      builder: (_) => BlocProvider.value(
+        value: bloc,
+        child: EditProjectSheet(project: project),
+      ),
+    );
+  }
+
+  void _confirmDelete(BuildContext context, ProjectEntity project) {
     final bloc = context.read<ProjectsBloc>();
     showDialog(
       context: context,

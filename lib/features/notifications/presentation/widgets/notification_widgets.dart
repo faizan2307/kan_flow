@@ -55,11 +55,23 @@ class NotificationsSheet extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Text(
-                  'Notifications',
-                  style: theme.textTheme.titleLarge?.copyWith(
-                    fontWeight: FontWeight.w700,
-                  ),
+                Row(
+                  children: [
+                    Text(
+                      'Notifications',
+                      style: theme.textTheme.titleLarge?.copyWith(
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    const Spacer(),
+                    if (state.unreadCount > 0)
+                      TextButton(
+                        onPressed: () => context.read<NotificationsBloc>().add(
+                          const NotificationsEvent.markAllReadRequested(),
+                        ),
+                        child: const Text('Mark all read'),
+                      ),
+                  ],
                 ),
                 const SizedBox(height: 8),
                 switch (state) {

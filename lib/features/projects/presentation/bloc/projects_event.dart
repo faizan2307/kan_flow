@@ -27,6 +27,14 @@ sealed class ProjectsEvent with _$ProjectsEvent {
     required ProjectEntity project,
   }) = ProjectsDeleteRequested;
 
+  /// User submitted the edit-project sheet.
+  const factory ProjectsEvent.updateRequested({
+    required ProjectEntity project,
+    required String name,
+    String? description,
+    required String colorHex,
+  }) = ProjectsUpdateRequested;
+
   /// Clear a shown action error (after the snackbar displays it).
   const factory ProjectsEvent.actionErrorCleared() = ProjectsActionErrorCleared;
 }

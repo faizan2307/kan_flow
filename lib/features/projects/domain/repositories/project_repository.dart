@@ -56,6 +56,7 @@ abstract class ProjectRepository {
     required String projectId,
     String? name,
     String? description,
+    bool clearDescription = false,
     String? colorHex,
   });
 

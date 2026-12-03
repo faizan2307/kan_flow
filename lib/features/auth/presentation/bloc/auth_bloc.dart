@@ -66,9 +66,9 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
 
   void _onAuthStateChanged(AuthStateChanged event, Emitter<AuthState> emitter) {
     if (event.user != null) {
-      emit(AuthState.authenticated(event.user!));
+      emitter(AuthState.authenticated(event.user!));
     } else {
-      emit(const AuthState.unauthenticated());
+      emitter(const AuthState.unauthenticated());
     }
   }
 
@@ -76,7 +76,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     LoginEvent event,
     Emitter<AuthState> emitter,
   ) async {
-    emit(AuthState.loading());
+    emitter(AuthState.loading());
 
     final Email email;
     final Password password;
@@ -84,7 +84,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
       email = Email(event.email);
       password = Password(event.password);
     } on ArgumentError catch (e) {
-      emit(AuthState.error(e.message.toString()));
+      emitter(AuthState.error(e.message.toString()));
       return;
     }
     final result = await _signInWithEmail(
@@ -93,7 +93,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     // On success we DON'T emit Authenticated here — the auth stream will,
     // keeping a single source of truth. We only surface failures.
 
-    result.fold((failure) => emit(AuthState.error(failure.message)), (_) {
+    result.fold((failure) => emitter(AuthState.error(failure.message)), (_) {
       /* stream drives the authenticated state */
     });
   }
@@ -105,14 +105,14 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     AuthSignUpRequested signUpEvent,
     Emitter<AuthState> emitter,
   ) async {
-    emit(const AuthState.loading());
+    emitter(const AuthState.loading());
     final Email email;
     final Password password;
     try {
       email = Email(signUpEvent.email);
       password = Password(signUpEvent.password);
     } on ArgumentError catch (e) {
-      emit(AuthState.error(e.message.toString()));
+      emitter(AuthState.error(e.message.toString()));
       return;
     }
     final result = await _signUpWithEmail(
@@ -122,7 +122,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
         name: signUpEvent.name.trim(),
       ),
     );
-    result.fold((failure) => emit(AuthState.error(failure.message)), (_) {
+    result.fold((failure) => emitter(AuthState.error(failure.message)), (_) {
       /* stream drives the authenticated state */
     });
   }
@@ -134,9 +134,9 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     AuthGoogleSignInRequested event,
     Emitter<AuthState> emitter,
   ) async {
-    emit(const AuthState.loading());
+    emitter(const AuthState.loading());
     final result = await _signInWithGoogle(const NoParams());
-    result.fold((failure) => emit(AuthState.error(failure.message)), (_) {
+    result.fold((failure) => emitter(AuthState.error(failure.message)), (_) {
       /* stream drives the authenticated state */
     });
   }
@@ -145,9 +145,9 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     AuthSignOutRequested signOutEvent,
     Emitter<AuthState> emitter,
   ) async {
-    emit(const AuthState.loading());
+    emitter(const AuthState.loading());
     final model = await _signOut(const NoParams());
-    model.fold((failure) => emit(AuthState.error(failure.message)), (_) {
+    model.fold((failure) => emitter(AuthState.error(failure.message)), (_) {
       /* stream emits null -> Unauthenticated */
     });
   }

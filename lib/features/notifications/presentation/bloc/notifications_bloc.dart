@@ -23,6 +23,8 @@ sealed class NotificationsEvent with _$NotificationsEvent {
       ) = NotificationsFeedUpdated;
   const factory NotificationsEvent.markReadRequested(String notificationId) =
   NotificationsMarkReadRequested;
+  const factory NotificationsEvent.markAllReadRequested() =
+  NotificationsMarkAllReadRequested;
 }
 
 // ============================================================================
@@ -66,6 +68,7 @@ class NotificationsBloc
     extends Bloc<NotificationsEvent, NotificationsState> {
   final WatchNotificationsUseCase _watchNotifications;
   final MarkNotificationReadUseCase _markRead;
+  final MarkAllNotificationsReadUseCase _markAllRead;
   final NotificationService _notificationService;
   final String userId;
 
@@ -75,15 +78,18 @@ class NotificationsBloc
   NotificationsBloc({
     required WatchNotificationsUseCase watchNotifications,
     required MarkNotificationReadUseCase markRead,
+    required MarkAllNotificationsReadUseCase markAllRead,
     required NotificationService notificationService,
     required this.userId,
   })  : _watchNotifications = watchNotifications,
         _markRead = markRead,
+        _markAllRead = markAllRead,
         _notificationService = notificationService,
         super(const NotificationsState.loading()) {
     on<NotificationsStarted>(_onStarted);
     on<NotificationsFeedUpdated>(_onFeedUpdated);
     on<NotificationsMarkReadRequested>(_onMarkReadRequested);
+    on<NotificationsMarkAllReadRequested>(_onMarkAllReadRequested);
   }
 
   void _onStarted(NotificationsStarted event, Emitter emit) {
@@ -137,6 +143,14 @@ class NotificationsBloc
       userId: userId,
       notificationId: event.notificationId,
     ));
+  }
+
+  Future<void> _onMarkAllReadRequested(
+      NotificationsMarkAllReadRequested event,
+      Emitter<NotificationsState> emit,
+      ) async {
+    // Fire-and-forget; the stream re-emits with every doc isRead=true.
+    await _markAllRead(MarkAllNotificationsReadParams(userId: userId));
   }
 
   @override

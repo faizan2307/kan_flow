@@ -12,7 +12,14 @@ class LoginPage extends StatefulWidget {
   /// (Wire to go_router: context.go('/register').)
   final VoidCallback onNavigateToRegister;
 
-  const LoginPage({super.key, required this.onNavigateToRegister});
+  /// Called when the user taps "Forgot password?".
+  final VoidCallback onNavigateToForgotPassword;
+
+  const LoginPage({
+    super.key,
+    required this.onNavigateToRegister,
+    required this.onNavigateToForgotPassword,
+  });
 
   @override
   State<LoginPage> createState() => _LoginPageState();
@@ -103,7 +110,16 @@ class _LoginPageState extends State<LoginPage> {
                               : null,
                           onFieldSubmitted: (_) => _submit(),
                         ),
-                        const SizedBox(height: 24),
+                        Align(
+                          alignment: Alignment.centerRight,
+                          child: TextButton(
+                            onPressed: isLoading
+                                ? null
+                                : widget.onNavigateToForgotPassword,
+                            child: const Text('Forgot password?'),
+                          ),
+                        ),
+                        const SizedBox(height: 8),
 
                         // ── Sign in ──
                         FilledButton(

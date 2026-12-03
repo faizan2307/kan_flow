@@ -1084,4 +1084,261 @@ as String,
 
 }
 
+/// @nodoc
+mixin _$MarkAllNotificationsReadParams {
+
+ String get userId;
+/// Create a copy of MarkAllNotificationsReadParams
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$MarkAllNotificationsReadParamsCopyWith<MarkAllNotificationsReadParams> get copyWith => _$MarkAllNotificationsReadParamsCopyWithImpl<MarkAllNotificationsReadParams>(this as MarkAllNotificationsReadParams, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is MarkAllNotificationsReadParams&&(identical(other.userId, userId) || other.userId == userId));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,userId);
+
+@override
+String toString() {
+  return 'MarkAllNotificationsReadParams(userId: $userId)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $MarkAllNotificationsReadParamsCopyWith<$Res>  {
+  factory $MarkAllNotificationsReadParamsCopyWith(MarkAllNotificationsReadParams value, $Res Function(MarkAllNotificationsReadParams) _then) = _$MarkAllNotificationsReadParamsCopyWithImpl;
+@useResult
+$Res call({
+ String userId
+});
+
+
+
+
+}
+/// @nodoc
+class _$MarkAllNotificationsReadParamsCopyWithImpl<$Res>
+    implements $MarkAllNotificationsReadParamsCopyWith<$Res> {
+  _$MarkAllNotificationsReadParamsCopyWithImpl(this._self, this._then);
+
+  final MarkAllNotificationsReadParams _self;
+  final $Res Function(MarkAllNotificationsReadParams) _then;
+
+/// Create a copy of MarkAllNotificationsReadParams
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? userId = null,}) {
+  return _then(_self.copyWith(
+userId: null == userId ? _self.userId : userId // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [MarkAllNotificationsReadParams].
+extension MarkAllNotificationsReadParamsPatterns on MarkAllNotificationsReadParams {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _MarkAllNotificationsReadParams value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _MarkAllNotificationsReadParams() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _MarkAllNotificationsReadParams value)  $default,){
+final _that = this;
+switch (_that) {
+case _MarkAllNotificationsReadParams():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _MarkAllNotificationsReadParams value)?  $default,){
+final _that = this;
+switch (_that) {
+case _MarkAllNotificationsReadParams() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String userId)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _MarkAllNotificationsReadParams() when $default != null:
+return $default(_that.userId);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String userId)  $default,) {final _that = this;
+switch (_that) {
+case _MarkAllNotificationsReadParams():
+return $default(_that.userId);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String userId)?  $default,) {final _that = this;
+switch (_that) {
+case _MarkAllNotificationsReadParams() when $default != null:
+return $default(_that.userId);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+
+
+class _MarkAllNotificationsReadParams implements MarkAllNotificationsReadParams {
+  const _MarkAllNotificationsReadParams({required this.userId});
+  
+
+@override final  String userId;
+
+/// Create a copy of MarkAllNotificationsReadParams
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$MarkAllNotificationsReadParamsCopyWith<_MarkAllNotificationsReadParams> get copyWith => __$MarkAllNotificationsReadParamsCopyWithImpl<_MarkAllNotificationsReadParams>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _MarkAllNotificationsReadParams&&(identical(other.userId, userId) || other.userId == userId));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,userId);
+
+@override
+String toString() {
+  return 'MarkAllNotificationsReadParams(userId: $userId)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$MarkAllNotificationsReadParamsCopyWith<$Res> implements $MarkAllNotificationsReadParamsCopyWith<$Res> {
+  factory _$MarkAllNotificationsReadParamsCopyWith(_MarkAllNotificationsReadParams value, $Res Function(_MarkAllNotificationsReadParams) _then) = __$MarkAllNotificationsReadParamsCopyWithImpl;
+@override @useResult
+$Res call({
+ String userId
+});
+
+
+
+
+}
+/// @nodoc
+class __$MarkAllNotificationsReadParamsCopyWithImpl<$Res>
+    implements _$MarkAllNotificationsReadParamsCopyWith<$Res> {
+  __$MarkAllNotificationsReadParamsCopyWithImpl(this._self, this._then);
+
+  final _MarkAllNotificationsReadParams _self;
+  final $Res Function(_MarkAllNotificationsReadParams) _then;
+
+/// Create a copy of MarkAllNotificationsReadParams
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? userId = null,}) {
+  return _then(_MarkAllNotificationsReadParams(
+userId: null == userId ? _self.userId : userId // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
+}
+
+
+}
+
 // dart format on

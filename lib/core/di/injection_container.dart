@@ -12,6 +12,7 @@ import 'package:kan_flow/features/auth/domain/repositories/auth_repository.dart'
 import 'package:kan_flow/features/auth/domain/usecases/get_auth_state.dart';
 import 'package:kan_flow/features/auth/domain/usecases/sign_in_with_email.dart';
 import 'package:kan_flow/features/auth/domain/usecases/sign_in_with_google.dart';
+import 'package:kan_flow/features/auth/domain/usecases/send_password_reset_email.dart';
 import 'package:kan_flow/features/auth/domain/usecases/sign_out.dart';
 import 'package:kan_flow/features/auth/domain/usecases/sign_up_with_email.dart';
 import 'package:kan_flow/features/auth/domain/usecases/update_fcm_token.dart';
@@ -27,6 +28,7 @@ import '../../features/projects/domain/usecases/add_member_usecase.dart';
 import '../../features/projects/domain/usecases/create_project.dart';
 import '../../features/projects/domain/usecases/delete_project.dart';
 import '../../features/projects/domain/usecases/remove_member.dart';
+import '../../features/projects/domain/usecases/update_project.dart';
 import '../../features/projects/domain/usecases/watch_project.dart';
 import '../../features/projects/domain/usecases/watch_projects.dart';
 import '../../features/projects/presentation/bloc/projects_bloc.dart';
@@ -35,15 +37,16 @@ import '../../features/projects/presentation/bloc/projects_bloc.dart';
 import '../../features/board/data/datasources/board_remote_data_source.dart';
 import '../../features/board/data/repositories/boards_repository_impl.dart';
 import '../../features/board/domain/repositories/board_repository.dart';
+import '../../features/board/domain/usecases/assign_task.dart';
+import '../../features/board/domain/usecases/create_column.dart';
 import '../../features/board/domain/usecases/create_task.dart';
+import '../../features/board/domain/usecases/delete_column.dart';
 import '../../features/board/domain/usecases/delete_task.dart';
 import '../../features/board/domain/usecases/move_task.dart';
+import '../../features/board/domain/usecases/rename_column.dart';
+import '../../features/board/domain/usecases/update_task.dart';
 import '../../features/board/domain/usecases/watch_board.dart';
 import '../../features/board/presentation/bloc/board_bloc.dart';
-// NOTE: assign_task currently lives in projects/domain/usecases — flagged to
-// move to board/domain/usecases in the cleanup pass. Update this import when
-// you move the file.
-import '../../features/projects/domain/usecases/assign_task.dart';
 
 // ── Notifications
 import '../../features/notifications/data/notifications_data.dart';
@@ -134,6 +137,9 @@ void _registerAuthFeature() {
   sl.registerLazySingleton(
         () => UpdateFcmTokenUseCase(authRepository: sl<AuthRepository>()),
   );
+  sl.registerLazySingleton(
+        () => SendPasswordResetEmailUseCase(authRepository: sl<AuthRepository>()),
+  );
 
   // ── BLoC (factory: fresh instance on request)
   sl.registerFactory<AuthBloc>(
@@ -185,6 +191,9 @@ void _registerProjectsFeature() {
   sl.registerLazySingleton(
         () => RemoveMemberUseCase(repository: sl<ProjectRepository>()),
   );
+  sl.registerLazySingleton(
+        () => UpdateProjectUseCase(repository: sl<ProjectRepository>()),
+  );
 
   // ── BLoC (runtime param: current user)
   sl.registerFactoryParam<ProjectsBloc, UserEntity, void>(
@@ -192,6 +201,7 @@ void _registerProjectsFeature() {
       watchProjects: sl<WatchProjectsUseCase>(),
       createProject: sl<CreateProjectUseCase>(),
       deleteProject: sl<DeleteProjectUseCase>(),
+      updateProject: sl<UpdateProjectUseCase>(),
       currentUser: user,
     ),
   );
@@ -231,6 +241,18 @@ void _registerBoardFeature() {
   sl.registerLazySingleton(
         () => AssignTaskUseCase(boardRepository: sl<BoardRepository>()),
   );
+  sl.registerLazySingleton(
+        () => UpdateTaskUseCase(repository: sl<BoardRepository>()),
+  );
+  sl.registerLazySingleton(
+        () => CreateColumnUseCase(repository: sl<BoardRepository>()),
+  );
+  sl.registerLazySingleton(
+        () => RenameColumnUseCase(repository: sl<BoardRepository>()),
+  );
+  sl.registerLazySingleton(
+        () => DeleteColumnUseCase(repository: sl<BoardRepository>()),
+  );
 
   // ── BLoC (TWO runtime params: projectId + current user)
   sl.registerFactoryParam<BoardBloc, String, UserEntity>(
@@ -238,11 +260,15 @@ void _registerBoardFeature() {
       watchBoard: sl<WatchBoardUseCase>(),
       watchProject: sl<WatchProjectUseCase>(),
       createTask: sl<CreateTaskUseCase>(),
+      updateTask: sl<UpdateTaskUseCase>(),
       moveTask: sl<MoveTaskUseCase>(),
       deleteTask: sl<DeleteTaskUseCase>(),
       assignTask: sl<AssignTaskUseCase>(),
       addMember: sl<AddMemberUseCase>(),
       removeMember: sl<RemoveMemberUseCase>(),
+      createColumn: sl<CreateColumnUseCase>(),
+      renameColumn: sl<RenameColumnUseCase>(),
+      deleteColumn: sl<DeleteColumnUseCase>(),
       createNotification: sl<CreateNotificationUseCase>(),
       projectId: projectId,
       currentUser: user,
@@ -279,12 +305,16 @@ void _registerNotificationsFeature() {
   sl.registerLazySingleton(
         () => MarkNotificationReadUseCase(repository: sl<NotificationRepository>()),
   );
+  sl.registerLazySingleton(
+        () => MarkAllNotificationsReadUseCase(repository: sl<NotificationRepository>()),
+  );
 
   // ── BLoC (runtime param: userId)
   sl.registerFactoryParam<NotificationsBloc, String, void>(
         (userId, _) => NotificationsBloc(
       watchNotifications: sl<WatchNotificationsUseCase>(),
       markRead: sl<MarkNotificationReadUseCase>(),
+      markAllRead: sl<MarkAllNotificationsReadUseCase>(),
       notificationService: sl<NotificationService>(),
       userId: userId,
     ),

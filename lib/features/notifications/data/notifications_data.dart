@@ -109,6 +109,8 @@ abstract class NotificationRemoteDataSource {
     required String userId,
     required String notificationId,
   });
+
+  Future<void> markAllAsRead({required String userId});
 }
 
 class NotificationRemoteDataSourceImpl implements NotificationRemoteDataSource {
@@ -157,6 +159,27 @@ class NotificationRemoteDataSourceImpl implements NotificationRemoteDataSource {
     } on FirebaseException catch (e) {
       throw FirebaseFirestoreException(
         message: e.message ?? 'Failed to mark as read',
+        code: e.code,
+      );
+    }
+  }
+
+  @override
+  Future<void> markAllAsRead({required String userId}) async {
+    try {
+      final unread = await _feed(
+        userId,
+      ).where('isRead', isEqualTo: false).get();
+      if (unread.docs.isEmpty) return;
+
+      final batch = _firestore.batch();
+      for (final doc in unread.docs) {
+        batch.update(doc.reference, {'isRead': true});
+      }
+      await batch.commit();
+    } on FirebaseException catch (e) {
+      throw FirebaseFirestoreException(
+        message: e.message ?? 'Failed to mark all as read',
         code: e.code,
       );
     }
@@ -229,6 +252,16 @@ class NotificationRepositoryImpl implements NotificationRepository {
         userId: userId,
         notificationId: notificationId,
       );
+      return const Right(unit);
+    } catch (e) {
+      return Left(_mapToFailure(e));
+    }
+  }
+
+  @override
+  Future<Either<Failure, Unit>> markAllAsRead({required String userId}) async {
+    try {
+      await remoteDataSource.markAllAsRead(userId: userId);
       return const Right(unit);
     } catch (e) {
       return Left(_mapToFailure(e));

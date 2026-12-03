@@ -55,13 +55,14 @@ extension NotificationsEventPatterns on NotificationsEvent {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( NotificationsStarted value)?  started,TResult Function( NotificationsFeedUpdated value)?  feedUpdated,TResult Function( NotificationsMarkReadRequested value)?  markReadRequested,required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( NotificationsStarted value)?  started,TResult Function( NotificationsFeedUpdated value)?  feedUpdated,TResult Function( NotificationsMarkReadRequested value)?  markReadRequested,TResult Function( NotificationsMarkAllReadRequested value)?  markAllReadRequested,required TResult orElse(),}){
 final _that = this;
 switch (_that) {
 case NotificationsStarted() when started != null:
 return started(_that);case NotificationsFeedUpdated() when feedUpdated != null:
 return feedUpdated(_that);case NotificationsMarkReadRequested() when markReadRequested != null:
-return markReadRequested(_that);case _:
+return markReadRequested(_that);case NotificationsMarkAllReadRequested() when markAllReadRequested != null:
+return markAllReadRequested(_that);case _:
   return orElse();
 
 }
@@ -79,13 +80,14 @@ return markReadRequested(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( NotificationsStarted value)  started,required TResult Function( NotificationsFeedUpdated value)  feedUpdated,required TResult Function( NotificationsMarkReadRequested value)  markReadRequested,}){
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( NotificationsStarted value)  started,required TResult Function( NotificationsFeedUpdated value)  feedUpdated,required TResult Function( NotificationsMarkReadRequested value)  markReadRequested,required TResult Function( NotificationsMarkAllReadRequested value)  markAllReadRequested,}){
 final _that = this;
 switch (_that) {
 case NotificationsStarted():
 return started(_that);case NotificationsFeedUpdated():
 return feedUpdated(_that);case NotificationsMarkReadRequested():
-return markReadRequested(_that);}
+return markReadRequested(_that);case NotificationsMarkAllReadRequested():
+return markAllReadRequested(_that);}
 }
 /// A variant of `map` that fallback to returning `null`.
 ///
@@ -99,13 +101,14 @@ return markReadRequested(_that);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( NotificationsStarted value)?  started,TResult? Function( NotificationsFeedUpdated value)?  feedUpdated,TResult? Function( NotificationsMarkReadRequested value)?  markReadRequested,}){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( NotificationsStarted value)?  started,TResult? Function( NotificationsFeedUpdated value)?  feedUpdated,TResult? Function( NotificationsMarkReadRequested value)?  markReadRequested,TResult? Function( NotificationsMarkAllReadRequested value)?  markAllReadRequested,}){
 final _that = this;
 switch (_that) {
 case NotificationsStarted() when started != null:
 return started(_that);case NotificationsFeedUpdated() when feedUpdated != null:
 return feedUpdated(_that);case NotificationsMarkReadRequested() when markReadRequested != null:
-return markReadRequested(_that);case _:
+return markReadRequested(_that);case NotificationsMarkAllReadRequested() when markAllReadRequested != null:
+return markAllReadRequested(_that);case _:
   return null;
 
 }
@@ -122,12 +125,13 @@ return markReadRequested(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  started,TResult Function( Either<Failure, List<NotificationEntity>> result)?  feedUpdated,TResult Function( String notificationId)?  markReadRequested,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  started,TResult Function( Either<Failure, List<NotificationEntity>> result)?  feedUpdated,TResult Function( String notificationId)?  markReadRequested,TResult Function()?  markAllReadRequested,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case NotificationsStarted() when started != null:
 return started();case NotificationsFeedUpdated() when feedUpdated != null:
 return feedUpdated(_that.result);case NotificationsMarkReadRequested() when markReadRequested != null:
-return markReadRequested(_that.notificationId);case _:
+return markReadRequested(_that.notificationId);case NotificationsMarkAllReadRequested() when markAllReadRequested != null:
+return markAllReadRequested();case _:
   return orElse();
 
 }
@@ -145,12 +149,13 @@ return markReadRequested(_that.notificationId);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  started,required TResult Function( Either<Failure, List<NotificationEntity>> result)  feedUpdated,required TResult Function( String notificationId)  markReadRequested,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  started,required TResult Function( Either<Failure, List<NotificationEntity>> result)  feedUpdated,required TResult Function( String notificationId)  markReadRequested,required TResult Function()  markAllReadRequested,}) {final _that = this;
 switch (_that) {
 case NotificationsStarted():
 return started();case NotificationsFeedUpdated():
 return feedUpdated(_that.result);case NotificationsMarkReadRequested():
-return markReadRequested(_that.notificationId);}
+return markReadRequested(_that.notificationId);case NotificationsMarkAllReadRequested():
+return markAllReadRequested();}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -164,12 +169,13 @@ return markReadRequested(_that.notificationId);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  started,TResult? Function( Either<Failure, List<NotificationEntity>> result)?  feedUpdated,TResult? Function( String notificationId)?  markReadRequested,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  started,TResult? Function( Either<Failure, List<NotificationEntity>> result)?  feedUpdated,TResult? Function( String notificationId)?  markReadRequested,TResult? Function()?  markAllReadRequested,}) {final _that = this;
 switch (_that) {
 case NotificationsStarted() when started != null:
 return started();case NotificationsFeedUpdated() when feedUpdated != null:
 return feedUpdated(_that.result);case NotificationsMarkReadRequested() when markReadRequested != null:
-return markReadRequested(_that.notificationId);case _:
+return markReadRequested(_that.notificationId);case NotificationsMarkAllReadRequested() when markAllReadRequested != null:
+return markAllReadRequested();case _:
   return null;
 
 }
@@ -340,6 +346,38 @@ as String,
 
 
 }
+
+/// @nodoc
+
+
+class NotificationsMarkAllReadRequested implements NotificationsEvent {
+  const NotificationsMarkAllReadRequested();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is NotificationsMarkAllReadRequested);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+  return 'NotificationsEvent.markAllReadRequested()';
+}
+
+
+}
+
+
+
 
 /// @nodoc
 mixin _$NotificationsState {

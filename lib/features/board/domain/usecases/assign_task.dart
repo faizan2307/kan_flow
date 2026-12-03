@@ -3,10 +3,10 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 
 import '../../../../core/error/failures.dart';
 import '../../../../core/usecase/usecase.dart';
-import '../../../board/domain/entities/board_entity.dart';
-import '../../../board/domain/entities/task_entity.dart';
-import '../../../board/domain/repositories/board_repository.dart';
 import '../../../projects/domain/entities/project_entity.dart';
+import '../entities/board_entity.dart';
+import '../entities/task_entity.dart';
+import '../repositories/board_repository.dart';
 
 part 'assign_task.freezed.dart';
 

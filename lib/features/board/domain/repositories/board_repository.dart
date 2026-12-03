@@ -46,15 +46,21 @@ abstract class BoardRepository {
   });
 
   /// Update task fields (NOT its column/position — that's moveTask).
+  ///
+  /// A field left null is left UNTOUCHED, except when its matching `clear*`
+  /// flag is set — that removes the field server-side (Firestore
+  /// FieldValue.delete()) instead of merely skipping the write.
   Future<Either<Failure, TaskEntity>> updateTask({
     required String projectId,
     required String taskId,
     String? title,
     String? description,
+    bool clearDescription = false,
     TaskPriority? priority,
     String? assignedToId,
     String? assignedToName,
     DateTime? dueDate,
+    bool clearDueDate = false,
   });
 
   Future<Either<Failure, Unit>> deleteTask({

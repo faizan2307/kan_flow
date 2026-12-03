@@ -1,6 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart' as fb;
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter/foundation.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:kan_flow/features/auth/data/models/user_model.dart';
 
@@ -114,12 +115,16 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
         email: email,
         password: password,
       );
-      return _resolveProfile(cred.user!);
+      return await _resolveProfile(cred.user!);
     } on fb.FirebaseAuthException catch (e) {
       throw FirebaseAuthException(
         message: e.message ?? 'Sign in failed',
         code: e.code, // 'user-not-found', 'wrong-password', 'user-disabled'...
       );
+    } on FirebaseFirestoreException {
+      rethrow; // already a precise, mapped exception from _resolveProfile
+    } on SerializationException {
+      rethrow;
     } catch (e) {
       throw UnknownException(message: 'Sign in failed', originalError: e);
     }
@@ -212,21 +217,7 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
       final cred = await _auth.signInWithCredential(credential);
 
       // Bootstraps the Firestore profile doc on first sign-in.
-      return _resolveProfile(cred.user!);
-      // final googleUser = await _googleSignIn.attemptLightweightAuthentication();
-      // if (googleUser == null) {
-      //   // User cancelled the Google chooser.
-      //   throw FirebaseAuthException(
-      //     message: 'Google sign-in was cancelled',
-      //     code: 'cancelled',
-      //   );
-      // }
-      // final googleUserAuth = googleUser.authentication;
-      // final credential = fb.GoogleAuthProvider.credential(
-      //   idToken: googleUserAuth.idToken,
-      // );
-      // final cred = await _auth.signInWithCredential(credential);
-      // return _resolveProfile(cred.user!);
+      return await _resolveProfile(cred.user!);
     } on GoogleSignInException catch (e) {
       // User cancellation or platform error from the Google SDK.
       throw FirebaseAuthException(
@@ -237,14 +228,18 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
       );
     } on fb.FirebaseAuthException catch (e) {
       throw FirebaseAuthException(
-        message: e.message ?? 'Failed to send reset email',
-        code: e.code, // 'user-not-found'...
+        message: e.message ?? 'Google sign-in failed',
+        code: e.code, // 'account-exists-with-different-credential'...
       );
     } on FirebaseException catch (e) {
       throw FirebaseFirestoreException(
         message: e.message ?? 'Failed to read profile',
         code: e.code,
       );
+    } on FirebaseFirestoreException {
+      rethrow; // already a precise, mapped exception from _resolveProfile
+    } on SerializationException {
+      rethrow;
     } catch (e) {
       throw UnknownException(
         message: 'Google sign-in failed',
@@ -259,6 +254,20 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
 
   @override
   Future<void> signOut() async {
+    // Clear the FCM token BEFORE signing out of Firebase Auth: the security
+    // rules only let a user write their own /users/{uid} doc, so this must
+    // happen while `_auth.currentUser` is still this user. Best-effort —
+    // losing this write just means one stale token lingers until the next
+    // login's upload overwrites it; it must never block sign-out.
+    final uid = _auth.currentUser?.uid;
+    if (uid != null) {
+      try {
+        await _users.doc(uid).update({'fcmToken': FieldValue.delete()});
+      } catch (e) {
+        debugPrint('Failed to clear FCM token on sign out (ignored): $e');
+      }
+    }
+
     try {
       // Sign out of Google too, so the account chooser shows next time.
       await Future.wait([_auth.signOut(), GoogleSignIn.instance.signOut()]);

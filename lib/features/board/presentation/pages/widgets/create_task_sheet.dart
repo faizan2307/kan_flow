@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../../../projects/presentation/bloc/board_event.dart';
+import '../../bloc/board_event.dart';
 import '../../../domain/entities/task_entity.dart';
 import '../../bloc/board_bloc.dart';
 import '../../bloc/board_state.dart';

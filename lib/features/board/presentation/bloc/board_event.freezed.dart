@@ -55,7 +55,7 @@ extension BoardEventPatterns on BoardEvent {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( BoardStarted value)?  started,TResult Function( BoardUpdated value)?  boardUpdated,TResult Function( BoardProjectUpdated value)?  projectUpdated,TResult Function( BoardTaskDropped value)?  taskDropped,TResult Function( BoardCreateTaskRequested value)?  createTaskRequested,TResult Function( BoardDeleteTaskRequested value)?  deleteTaskRequested,TResult Function( BoardAssignTaskRequested value)?  assignTaskRequested,TResult Function( BoardAddMemberRequested value)?  addMemberRequested,TResult Function( BoardRemoveMemberRequested value)?  removeMemberRequested,TResult Function( BoardActionErrorCleared value)?  actionErrorCleared,required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( BoardStarted value)?  started,TResult Function( BoardUpdated value)?  boardUpdated,TResult Function( BoardProjectUpdated value)?  projectUpdated,TResult Function( BoardTaskDropped value)?  taskDropped,TResult Function( BoardCreateTaskRequested value)?  createTaskRequested,TResult Function( BoardUpdateTaskRequested value)?  updateTaskRequested,TResult Function( BoardDeleteTaskRequested value)?  deleteTaskRequested,TResult Function( BoardAssignTaskRequested value)?  assignTaskRequested,TResult Function( BoardAddMemberRequested value)?  addMemberRequested,TResult Function( BoardRemoveMemberRequested value)?  removeMemberRequested,TResult Function( BoardCreateColumnRequested value)?  createColumnRequested,TResult Function( BoardRenameColumnRequested value)?  renameColumnRequested,TResult Function( BoardDeleteColumnRequested value)?  deleteColumnRequested,TResult Function( BoardActionErrorCleared value)?  actionErrorCleared,required TResult orElse(),}){
 final _that = this;
 switch (_that) {
 case BoardStarted() when started != null:
@@ -63,11 +63,15 @@ return started(_that);case BoardUpdated() when boardUpdated != null:
 return boardUpdated(_that);case BoardProjectUpdated() when projectUpdated != null:
 return projectUpdated(_that);case BoardTaskDropped() when taskDropped != null:
 return taskDropped(_that);case BoardCreateTaskRequested() when createTaskRequested != null:
-return createTaskRequested(_that);case BoardDeleteTaskRequested() when deleteTaskRequested != null:
+return createTaskRequested(_that);case BoardUpdateTaskRequested() when updateTaskRequested != null:
+return updateTaskRequested(_that);case BoardDeleteTaskRequested() when deleteTaskRequested != null:
 return deleteTaskRequested(_that);case BoardAssignTaskRequested() when assignTaskRequested != null:
 return assignTaskRequested(_that);case BoardAddMemberRequested() when addMemberRequested != null:
 return addMemberRequested(_that);case BoardRemoveMemberRequested() when removeMemberRequested != null:
-return removeMemberRequested(_that);case BoardActionErrorCleared() when actionErrorCleared != null:
+return removeMemberRequested(_that);case BoardCreateColumnRequested() when createColumnRequested != null:
+return createColumnRequested(_that);case BoardRenameColumnRequested() when renameColumnRequested != null:
+return renameColumnRequested(_that);case BoardDeleteColumnRequested() when deleteColumnRequested != null:
+return deleteColumnRequested(_that);case BoardActionErrorCleared() when actionErrorCleared != null:
 return actionErrorCleared(_that);case _:
   return orElse();
 
@@ -86,7 +90,7 @@ return actionErrorCleared(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( BoardStarted value)  started,required TResult Function( BoardUpdated value)  boardUpdated,required TResult Function( BoardProjectUpdated value)  projectUpdated,required TResult Function( BoardTaskDropped value)  taskDropped,required TResult Function( BoardCreateTaskRequested value)  createTaskRequested,required TResult Function( BoardDeleteTaskRequested value)  deleteTaskRequested,required TResult Function( BoardAssignTaskRequested value)  assignTaskRequested,required TResult Function( BoardAddMemberRequested value)  addMemberRequested,required TResult Function( BoardRemoveMemberRequested value)  removeMemberRequested,required TResult Function( BoardActionErrorCleared value)  actionErrorCleared,}){
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( BoardStarted value)  started,required TResult Function( BoardUpdated value)  boardUpdated,required TResult Function( BoardProjectUpdated value)  projectUpdated,required TResult Function( BoardTaskDropped value)  taskDropped,required TResult Function( BoardCreateTaskRequested value)  createTaskRequested,required TResult Function( BoardUpdateTaskRequested value)  updateTaskRequested,required TResult Function( BoardDeleteTaskRequested value)  deleteTaskRequested,required TResult Function( BoardAssignTaskRequested value)  assignTaskRequested,required TResult Function( BoardAddMemberRequested value)  addMemberRequested,required TResult Function( BoardRemoveMemberRequested value)  removeMemberRequested,required TResult Function( BoardCreateColumnRequested value)  createColumnRequested,required TResult Function( BoardRenameColumnRequested value)  renameColumnRequested,required TResult Function( BoardDeleteColumnRequested value)  deleteColumnRequested,required TResult Function( BoardActionErrorCleared value)  actionErrorCleared,}){
 final _that = this;
 switch (_that) {
 case BoardStarted():
@@ -94,11 +98,15 @@ return started(_that);case BoardUpdated():
 return boardUpdated(_that);case BoardProjectUpdated():
 return projectUpdated(_that);case BoardTaskDropped():
 return taskDropped(_that);case BoardCreateTaskRequested():
-return createTaskRequested(_that);case BoardDeleteTaskRequested():
+return createTaskRequested(_that);case BoardUpdateTaskRequested():
+return updateTaskRequested(_that);case BoardDeleteTaskRequested():
 return deleteTaskRequested(_that);case BoardAssignTaskRequested():
 return assignTaskRequested(_that);case BoardAddMemberRequested():
 return addMemberRequested(_that);case BoardRemoveMemberRequested():
-return removeMemberRequested(_that);case BoardActionErrorCleared():
+return removeMemberRequested(_that);case BoardCreateColumnRequested():
+return createColumnRequested(_that);case BoardRenameColumnRequested():
+return renameColumnRequested(_that);case BoardDeleteColumnRequested():
+return deleteColumnRequested(_that);case BoardActionErrorCleared():
 return actionErrorCleared(_that);}
 }
 /// A variant of `map` that fallback to returning `null`.
@@ -113,7 +121,7 @@ return actionErrorCleared(_that);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( BoardStarted value)?  started,TResult? Function( BoardUpdated value)?  boardUpdated,TResult? Function( BoardProjectUpdated value)?  projectUpdated,TResult? Function( BoardTaskDropped value)?  taskDropped,TResult? Function( BoardCreateTaskRequested value)?  createTaskRequested,TResult? Function( BoardDeleteTaskRequested value)?  deleteTaskRequested,TResult? Function( BoardAssignTaskRequested value)?  assignTaskRequested,TResult? Function( BoardAddMemberRequested value)?  addMemberRequested,TResult? Function( BoardRemoveMemberRequested value)?  removeMemberRequested,TResult? Function( BoardActionErrorCleared value)?  actionErrorCleared,}){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( BoardStarted value)?  started,TResult? Function( BoardUpdated value)?  boardUpdated,TResult? Function( BoardProjectUpdated value)?  projectUpdated,TResult? Function( BoardTaskDropped value)?  taskDropped,TResult? Function( BoardCreateTaskRequested value)?  createTaskRequested,TResult? Function( BoardUpdateTaskRequested value)?  updateTaskRequested,TResult? Function( BoardDeleteTaskRequested value)?  deleteTaskRequested,TResult? Function( BoardAssignTaskRequested value)?  assignTaskRequested,TResult? Function( BoardAddMemberRequested value)?  addMemberRequested,TResult? Function( BoardRemoveMemberRequested value)?  removeMemberRequested,TResult? Function( BoardCreateColumnRequested value)?  createColumnRequested,TResult? Function( BoardRenameColumnRequested value)?  renameColumnRequested,TResult? Function( BoardDeleteColumnRequested value)?  deleteColumnRequested,TResult? Function( BoardActionErrorCleared value)?  actionErrorCleared,}){
 final _that = this;
 switch (_that) {
 case BoardStarted() when started != null:
@@ -121,11 +129,15 @@ return started(_that);case BoardUpdated() when boardUpdated != null:
 return boardUpdated(_that);case BoardProjectUpdated() when projectUpdated != null:
 return projectUpdated(_that);case BoardTaskDropped() when taskDropped != null:
 return taskDropped(_that);case BoardCreateTaskRequested() when createTaskRequested != null:
-return createTaskRequested(_that);case BoardDeleteTaskRequested() when deleteTaskRequested != null:
+return createTaskRequested(_that);case BoardUpdateTaskRequested() when updateTaskRequested != null:
+return updateTaskRequested(_that);case BoardDeleteTaskRequested() when deleteTaskRequested != null:
 return deleteTaskRequested(_that);case BoardAssignTaskRequested() when assignTaskRequested != null:
 return assignTaskRequested(_that);case BoardAddMemberRequested() when addMemberRequested != null:
 return addMemberRequested(_that);case BoardRemoveMemberRequested() when removeMemberRequested != null:
-return removeMemberRequested(_that);case BoardActionErrorCleared() when actionErrorCleared != null:
+return removeMemberRequested(_that);case BoardCreateColumnRequested() when createColumnRequested != null:
+return createColumnRequested(_that);case BoardRenameColumnRequested() when renameColumnRequested != null:
+return renameColumnRequested(_that);case BoardDeleteColumnRequested() when deleteColumnRequested != null:
+return deleteColumnRequested(_that);case BoardActionErrorCleared() when actionErrorCleared != null:
 return actionErrorCleared(_that);case _:
   return null;
 
@@ -143,18 +155,22 @@ return actionErrorCleared(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  started,TResult Function( Either<Failure, BoardEntity> result)?  boardUpdated,TResult Function( Either<Failure, ProjectEntity> result)?  projectUpdated,TResult Function( String taskId,  String toColumnId,  int dropPosition)?  taskDropped,TResult Function( String columnId,  String title,  String? description,  TaskPriority priority,  DateTime? dueDate)?  createTaskRequested,TResult Function( String taskId)?  deleteTaskRequested,TResult Function( String taskId,  ProjectMemberEntity? member)?  assignTaskRequested,TResult Function( String email,  ProjectRole role)?  addMemberRequested,TResult Function( ProjectMemberEntity member)?  removeMemberRequested,TResult Function()?  actionErrorCleared,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  started,TResult Function( Either<Failure, BoardEntity> result)?  boardUpdated,TResult Function( Either<Failure, ProjectEntity> result)?  projectUpdated,TResult Function( String taskId,  String toColumnId,  int dropPosition)?  taskDropped,TResult Function( String columnId,  String title,  String? description,  TaskPriority priority,  DateTime? dueDate)?  createTaskRequested,TResult Function( String taskId,  String title,  String? description,  TaskPriority priority,  DateTime? dueDate)?  updateTaskRequested,TResult Function( String taskId)?  deleteTaskRequested,TResult Function( String taskId,  ProjectMemberEntity? member)?  assignTaskRequested,TResult Function( String email,  ProjectRole role)?  addMemberRequested,TResult Function( ProjectMemberEntity member)?  removeMemberRequested,TResult Function( String name,  String colorHex)?  createColumnRequested,TResult Function( String columnId,  String name)?  renameColumnRequested,TResult Function( String columnId)?  deleteColumnRequested,TResult Function()?  actionErrorCleared,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case BoardStarted() when started != null:
 return started();case BoardUpdated() when boardUpdated != null:
 return boardUpdated(_that.result);case BoardProjectUpdated() when projectUpdated != null:
 return projectUpdated(_that.result);case BoardTaskDropped() when taskDropped != null:
 return taskDropped(_that.taskId,_that.toColumnId,_that.dropPosition);case BoardCreateTaskRequested() when createTaskRequested != null:
-return createTaskRequested(_that.columnId,_that.title,_that.description,_that.priority,_that.dueDate);case BoardDeleteTaskRequested() when deleteTaskRequested != null:
+return createTaskRequested(_that.columnId,_that.title,_that.description,_that.priority,_that.dueDate);case BoardUpdateTaskRequested() when updateTaskRequested != null:
+return updateTaskRequested(_that.taskId,_that.title,_that.description,_that.priority,_that.dueDate);case BoardDeleteTaskRequested() when deleteTaskRequested != null:
 return deleteTaskRequested(_that.taskId);case BoardAssignTaskRequested() when assignTaskRequested != null:
 return assignTaskRequested(_that.taskId,_that.member);case BoardAddMemberRequested() when addMemberRequested != null:
 return addMemberRequested(_that.email,_that.role);case BoardRemoveMemberRequested() when removeMemberRequested != null:
-return removeMemberRequested(_that.member);case BoardActionErrorCleared() when actionErrorCleared != null:
+return removeMemberRequested(_that.member);case BoardCreateColumnRequested() when createColumnRequested != null:
+return createColumnRequested(_that.name,_that.colorHex);case BoardRenameColumnRequested() when renameColumnRequested != null:
+return renameColumnRequested(_that.columnId,_that.name);case BoardDeleteColumnRequested() when deleteColumnRequested != null:
+return deleteColumnRequested(_that.columnId);case BoardActionErrorCleared() when actionErrorCleared != null:
 return actionErrorCleared();case _:
   return orElse();
 
@@ -173,18 +189,22 @@ return actionErrorCleared();case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  started,required TResult Function( Either<Failure, BoardEntity> result)  boardUpdated,required TResult Function( Either<Failure, ProjectEntity> result)  projectUpdated,required TResult Function( String taskId,  String toColumnId,  int dropPosition)  taskDropped,required TResult Function( String columnId,  String title,  String? description,  TaskPriority priority,  DateTime? dueDate)  createTaskRequested,required TResult Function( String taskId)  deleteTaskRequested,required TResult Function( String taskId,  ProjectMemberEntity? member)  assignTaskRequested,required TResult Function( String email,  ProjectRole role)  addMemberRequested,required TResult Function( ProjectMemberEntity member)  removeMemberRequested,required TResult Function()  actionErrorCleared,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  started,required TResult Function( Either<Failure, BoardEntity> result)  boardUpdated,required TResult Function( Either<Failure, ProjectEntity> result)  projectUpdated,required TResult Function( String taskId,  String toColumnId,  int dropPosition)  taskDropped,required TResult Function( String columnId,  String title,  String? description,  TaskPriority priority,  DateTime? dueDate)  createTaskRequested,required TResult Function( String taskId,  String title,  String? description,  TaskPriority priority,  DateTime? dueDate)  updateTaskRequested,required TResult Function( String taskId)  deleteTaskRequested,required TResult Function( String taskId,  ProjectMemberEntity? member)  assignTaskRequested,required TResult Function( String email,  ProjectRole role)  addMemberRequested,required TResult Function( ProjectMemberEntity member)  removeMemberRequested,required TResult Function( String name,  String colorHex)  createColumnRequested,required TResult Function( String columnId,  String name)  renameColumnRequested,required TResult Function( String columnId)  deleteColumnRequested,required TResult Function()  actionErrorCleared,}) {final _that = this;
 switch (_that) {
 case BoardStarted():
 return started();case BoardUpdated():
 return boardUpdated(_that.result);case BoardProjectUpdated():
 return projectUpdated(_that.result);case BoardTaskDropped():
 return taskDropped(_that.taskId,_that.toColumnId,_that.dropPosition);case BoardCreateTaskRequested():
-return createTaskRequested(_that.columnId,_that.title,_that.description,_that.priority,_that.dueDate);case BoardDeleteTaskRequested():
+return createTaskRequested(_that.columnId,_that.title,_that.description,_that.priority,_that.dueDate);case BoardUpdateTaskRequested():
+return updateTaskRequested(_that.taskId,_that.title,_that.description,_that.priority,_that.dueDate);case BoardDeleteTaskRequested():
 return deleteTaskRequested(_that.taskId);case BoardAssignTaskRequested():
 return assignTaskRequested(_that.taskId,_that.member);case BoardAddMemberRequested():
 return addMemberRequested(_that.email,_that.role);case BoardRemoveMemberRequested():
-return removeMemberRequested(_that.member);case BoardActionErrorCleared():
+return removeMemberRequested(_that.member);case BoardCreateColumnRequested():
+return createColumnRequested(_that.name,_that.colorHex);case BoardRenameColumnRequested():
+return renameColumnRequested(_that.columnId,_that.name);case BoardDeleteColumnRequested():
+return deleteColumnRequested(_that.columnId);case BoardActionErrorCleared():
 return actionErrorCleared();}
 }
 /// A variant of `when` that fallback to returning `null`
@@ -199,18 +219,22 @@ return actionErrorCleared();}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  started,TResult? Function( Either<Failure, BoardEntity> result)?  boardUpdated,TResult? Function( Either<Failure, ProjectEntity> result)?  projectUpdated,TResult? Function( String taskId,  String toColumnId,  int dropPosition)?  taskDropped,TResult? Function( String columnId,  String title,  String? description,  TaskPriority priority,  DateTime? dueDate)?  createTaskRequested,TResult? Function( String taskId)?  deleteTaskRequested,TResult? Function( String taskId,  ProjectMemberEntity? member)?  assignTaskRequested,TResult? Function( String email,  ProjectRole role)?  addMemberRequested,TResult? Function( ProjectMemberEntity member)?  removeMemberRequested,TResult? Function()?  actionErrorCleared,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  started,TResult? Function( Either<Failure, BoardEntity> result)?  boardUpdated,TResult? Function( Either<Failure, ProjectEntity> result)?  projectUpdated,TResult? Function( String taskId,  String toColumnId,  int dropPosition)?  taskDropped,TResult? Function( String columnId,  String title,  String? description,  TaskPriority priority,  DateTime? dueDate)?  createTaskRequested,TResult? Function( String taskId,  String title,  String? description,  TaskPriority priority,  DateTime? dueDate)?  updateTaskRequested,TResult? Function( String taskId)?  deleteTaskRequested,TResult? Function( String taskId,  ProjectMemberEntity? member)?  assignTaskRequested,TResult? Function( String email,  ProjectRole role)?  addMemberRequested,TResult? Function( ProjectMemberEntity member)?  removeMemberRequested,TResult? Function( String name,  String colorHex)?  createColumnRequested,TResult? Function( String columnId,  String name)?  renameColumnRequested,TResult? Function( String columnId)?  deleteColumnRequested,TResult? Function()?  actionErrorCleared,}) {final _that = this;
 switch (_that) {
 case BoardStarted() when started != null:
 return started();case BoardUpdated() when boardUpdated != null:
 return boardUpdated(_that.result);case BoardProjectUpdated() when projectUpdated != null:
 return projectUpdated(_that.result);case BoardTaskDropped() when taskDropped != null:
 return taskDropped(_that.taskId,_that.toColumnId,_that.dropPosition);case BoardCreateTaskRequested() when createTaskRequested != null:
-return createTaskRequested(_that.columnId,_that.title,_that.description,_that.priority,_that.dueDate);case BoardDeleteTaskRequested() when deleteTaskRequested != null:
+return createTaskRequested(_that.columnId,_that.title,_that.description,_that.priority,_that.dueDate);case BoardUpdateTaskRequested() when updateTaskRequested != null:
+return updateTaskRequested(_that.taskId,_that.title,_that.description,_that.priority,_that.dueDate);case BoardDeleteTaskRequested() when deleteTaskRequested != null:
 return deleteTaskRequested(_that.taskId);case BoardAssignTaskRequested() when assignTaskRequested != null:
 return assignTaskRequested(_that.taskId,_that.member);case BoardAddMemberRequested() when addMemberRequested != null:
 return addMemberRequested(_that.email,_that.role);case BoardRemoveMemberRequested() when removeMemberRequested != null:
-return removeMemberRequested(_that.member);case BoardActionErrorCleared() when actionErrorCleared != null:
+return removeMemberRequested(_that.member);case BoardCreateColumnRequested() when createColumnRequested != null:
+return createColumnRequested(_that.name,_that.colorHex);case BoardRenameColumnRequested() when renameColumnRequested != null:
+return renameColumnRequested(_that.columnId,_that.name);case BoardDeleteColumnRequested() when deleteColumnRequested != null:
+return deleteColumnRequested(_that.columnId);case BoardActionErrorCleared() when actionErrorCleared != null:
 return actionErrorCleared();case _:
   return null;
 
@@ -530,6 +554,80 @@ as DateTime?,
 /// @nodoc
 
 
+class BoardUpdateTaskRequested implements BoardEvent {
+  const BoardUpdateTaskRequested({required this.taskId, required this.title, this.description, this.priority = TaskPriority.medium, this.dueDate});
+  
+
+ final  String taskId;
+ final  String title;
+ final  String? description;
+@JsonKey() final  TaskPriority priority;
+ final  DateTime? dueDate;
+
+/// Create a copy of BoardEvent
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$BoardUpdateTaskRequestedCopyWith<BoardUpdateTaskRequested> get copyWith => _$BoardUpdateTaskRequestedCopyWithImpl<BoardUpdateTaskRequested>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is BoardUpdateTaskRequested&&(identical(other.taskId, taskId) || other.taskId == taskId)&&(identical(other.title, title) || other.title == title)&&(identical(other.description, description) || other.description == description)&&(identical(other.priority, priority) || other.priority == priority)&&(identical(other.dueDate, dueDate) || other.dueDate == dueDate));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,taskId,title,description,priority,dueDate);
+
+@override
+String toString() {
+  return 'BoardEvent.updateTaskRequested(taskId: $taskId, title: $title, description: $description, priority: $priority, dueDate: $dueDate)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $BoardUpdateTaskRequestedCopyWith<$Res> implements $BoardEventCopyWith<$Res> {
+  factory $BoardUpdateTaskRequestedCopyWith(BoardUpdateTaskRequested value, $Res Function(BoardUpdateTaskRequested) _then) = _$BoardUpdateTaskRequestedCopyWithImpl;
+@useResult
+$Res call({
+ String taskId, String title, String? description, TaskPriority priority, DateTime? dueDate
+});
+
+
+
+
+}
+/// @nodoc
+class _$BoardUpdateTaskRequestedCopyWithImpl<$Res>
+    implements $BoardUpdateTaskRequestedCopyWith<$Res> {
+  _$BoardUpdateTaskRequestedCopyWithImpl(this._self, this._then);
+
+  final BoardUpdateTaskRequested _self;
+  final $Res Function(BoardUpdateTaskRequested) _then;
+
+/// Create a copy of BoardEvent
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? taskId = null,Object? title = null,Object? description = freezed,Object? priority = null,Object? dueDate = freezed,}) {
+  return _then(BoardUpdateTaskRequested(
+taskId: null == taskId ? _self.taskId : taskId // ignore: cast_nullable_to_non_nullable
+as String,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
+as String,description: freezed == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
+as String?,priority: null == priority ? _self.priority : priority // ignore: cast_nullable_to_non_nullable
+as TaskPriority,dueDate: freezed == dueDate ? _self.dueDate : dueDate // ignore: cast_nullable_to_non_nullable
+as DateTime?,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
 class BoardDeleteTaskRequested implements BoardEvent {
   const BoardDeleteTaskRequested({required this.taskId});
   
@@ -814,6 +912,208 @@ $ProjectMemberEntityCopyWith<$Res> get member {
     return _then(_self.copyWith(member: value));
   });
 }
+}
+
+/// @nodoc
+
+
+class BoardCreateColumnRequested implements BoardEvent {
+  const BoardCreateColumnRequested({required this.name, this.colorHex = '#94A3B8'});
+  
+
+ final  String name;
+@JsonKey() final  String colorHex;
+
+/// Create a copy of BoardEvent
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$BoardCreateColumnRequestedCopyWith<BoardCreateColumnRequested> get copyWith => _$BoardCreateColumnRequestedCopyWithImpl<BoardCreateColumnRequested>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is BoardCreateColumnRequested&&(identical(other.name, name) || other.name == name)&&(identical(other.colorHex, colorHex) || other.colorHex == colorHex));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,name,colorHex);
+
+@override
+String toString() {
+  return 'BoardEvent.createColumnRequested(name: $name, colorHex: $colorHex)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $BoardCreateColumnRequestedCopyWith<$Res> implements $BoardEventCopyWith<$Res> {
+  factory $BoardCreateColumnRequestedCopyWith(BoardCreateColumnRequested value, $Res Function(BoardCreateColumnRequested) _then) = _$BoardCreateColumnRequestedCopyWithImpl;
+@useResult
+$Res call({
+ String name, String colorHex
+});
+
+
+
+
+}
+/// @nodoc
+class _$BoardCreateColumnRequestedCopyWithImpl<$Res>
+    implements $BoardCreateColumnRequestedCopyWith<$Res> {
+  _$BoardCreateColumnRequestedCopyWithImpl(this._self, this._then);
+
+  final BoardCreateColumnRequested _self;
+  final $Res Function(BoardCreateColumnRequested) _then;
+
+/// Create a copy of BoardEvent
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? name = null,Object? colorHex = null,}) {
+  return _then(BoardCreateColumnRequested(
+name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
+as String,colorHex: null == colorHex ? _self.colorHex : colorHex // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class BoardRenameColumnRequested implements BoardEvent {
+  const BoardRenameColumnRequested({required this.columnId, required this.name});
+  
+
+ final  String columnId;
+ final  String name;
+
+/// Create a copy of BoardEvent
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$BoardRenameColumnRequestedCopyWith<BoardRenameColumnRequested> get copyWith => _$BoardRenameColumnRequestedCopyWithImpl<BoardRenameColumnRequested>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is BoardRenameColumnRequested&&(identical(other.columnId, columnId) || other.columnId == columnId)&&(identical(other.name, name) || other.name == name));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,columnId,name);
+
+@override
+String toString() {
+  return 'BoardEvent.renameColumnRequested(columnId: $columnId, name: $name)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $BoardRenameColumnRequestedCopyWith<$Res> implements $BoardEventCopyWith<$Res> {
+  factory $BoardRenameColumnRequestedCopyWith(BoardRenameColumnRequested value, $Res Function(BoardRenameColumnRequested) _then) = _$BoardRenameColumnRequestedCopyWithImpl;
+@useResult
+$Res call({
+ String columnId, String name
+});
+
+
+
+
+}
+/// @nodoc
+class _$BoardRenameColumnRequestedCopyWithImpl<$Res>
+    implements $BoardRenameColumnRequestedCopyWith<$Res> {
+  _$BoardRenameColumnRequestedCopyWithImpl(this._self, this._then);
+
+  final BoardRenameColumnRequested _self;
+  final $Res Function(BoardRenameColumnRequested) _then;
+
+/// Create a copy of BoardEvent
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? columnId = null,Object? name = null,}) {
+  return _then(BoardRenameColumnRequested(
+columnId: null == columnId ? _self.columnId : columnId // ignore: cast_nullable_to_non_nullable
+as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class BoardDeleteColumnRequested implements BoardEvent {
+  const BoardDeleteColumnRequested({required this.columnId});
+  
+
+ final  String columnId;
+
+/// Create a copy of BoardEvent
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$BoardDeleteColumnRequestedCopyWith<BoardDeleteColumnRequested> get copyWith => _$BoardDeleteColumnRequestedCopyWithImpl<BoardDeleteColumnRequested>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is BoardDeleteColumnRequested&&(identical(other.columnId, columnId) || other.columnId == columnId));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,columnId);
+
+@override
+String toString() {
+  return 'BoardEvent.deleteColumnRequested(columnId: $columnId)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $BoardDeleteColumnRequestedCopyWith<$Res> implements $BoardEventCopyWith<$Res> {
+  factory $BoardDeleteColumnRequestedCopyWith(BoardDeleteColumnRequested value, $Res Function(BoardDeleteColumnRequested) _then) = _$BoardDeleteColumnRequestedCopyWithImpl;
+@useResult
+$Res call({
+ String columnId
+});
+
+
+
+
+}
+/// @nodoc
+class _$BoardDeleteColumnRequestedCopyWithImpl<$Res>
+    implements $BoardDeleteColumnRequestedCopyWith<$Res> {
+  _$BoardDeleteColumnRequestedCopyWithImpl(this._self, this._then);
+
+  final BoardDeleteColumnRequested _self;
+  final $Res Function(BoardDeleteColumnRequested) _then;
+
+/// Create a copy of BoardEvent
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? columnId = null,}) {
+  return _then(BoardDeleteColumnRequested(
+columnId: null == columnId ? _self.columnId : columnId // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
+}
+
+
 }
 
 /// @nodoc

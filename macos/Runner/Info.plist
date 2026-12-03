@@ -28,5 +28,16 @@
 	<string>MainMenu</string>
 	<key>NSPrincipalClass</key>
 	<string>NSApplication</string>
+	<key>GIDClientID</key>
+	<string>102353825177-vpnr63ko86i5l6alchdg33h1vpot1t13.apps.googleusercontent.com</string>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>com.googleusercontent.apps.102353825177-vpnr63ko86i5l6alchdg33h1vpot1t13</string>
+			</array>
+		</dict>
+	</array>
 </dict>
 </plist>

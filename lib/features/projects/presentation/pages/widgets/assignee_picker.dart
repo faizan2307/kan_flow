@@ -5,7 +5,7 @@ import '../../../../board/domain/entities/task_entity.dart';
 import '../../../../board/presentation/bloc/board_bloc.dart';
 
 import '../../../../board/presentation/bloc/board_state.dart';
-import '../../bloc/board_event.dart';
+import 'package:kan_flow/features/board/presentation/bloc/board_event.dart';
 
 
 /// Bottom sheet to assign a task to a member (or unassign it).

@@ -89,6 +89,7 @@ class ProjectRepositoryImpl implements ProjectRepository {
     required String projectId,
     String? name,
     String? description,
+    bool clearDescription = false,
     String? colorHex,
   }) async {
     if (!await networkInfo.isConnected) {
@@ -99,6 +100,7 @@ class ProjectRepositoryImpl implements ProjectRepository {
         projectId: projectId,
         name: name,
         description: description,
+        clearDescription: clearDescription,
         colorHex: colorHex,
       );
       return Right(model.toEntity());
@@ -149,11 +151,7 @@ class ProjectRepositoryImpl implements ProjectRepository {
         case 'failed-precondition':
           // Usually a missing composite index — the message contains the
           // console link to create it. Surface it so the dev sees the link.
-          return DataFailure(
-            message:
-                error.message ??
-                'Query requires an index. Check the debug console.',
-          );
+          return DataFailure(message: error.message);
         case 'unavailable':
           return const NetworkFailure();
         default:

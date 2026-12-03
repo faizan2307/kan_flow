@@ -55,14 +55,15 @@ extension ProjectsEventPatterns on ProjectsEvent {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( ProjectStarted value)?  started,TResult Function( ProjectsUpdated value)?  projectsUpdated,TResult Function( ProjectsCreateRequested value)?  createRequested,TResult Function( ProjectsDeleteRequested value)?  deleteRequested,TResult Function( ProjectsActionErrorCleared value)?  actionErrorCleared,required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( ProjectStarted value)?  started,TResult Function( ProjectsUpdated value)?  projectsUpdated,TResult Function( ProjectsCreateRequested value)?  createRequested,TResult Function( ProjectsDeleteRequested value)?  deleteRequested,TResult Function( ProjectsUpdateRequested value)?  updateRequested,TResult Function( ProjectsActionErrorCleared value)?  actionErrorCleared,required TResult orElse(),}){
 final _that = this;
 switch (_that) {
 case ProjectStarted() when started != null:
 return started(_that);case ProjectsUpdated() when projectsUpdated != null:
 return projectsUpdated(_that);case ProjectsCreateRequested() when createRequested != null:
 return createRequested(_that);case ProjectsDeleteRequested() when deleteRequested != null:
-return deleteRequested(_that);case ProjectsActionErrorCleared() when actionErrorCleared != null:
+return deleteRequested(_that);case ProjectsUpdateRequested() when updateRequested != null:
+return updateRequested(_that);case ProjectsActionErrorCleared() when actionErrorCleared != null:
 return actionErrorCleared(_that);case _:
   return orElse();
 
@@ -81,14 +82,15 @@ return actionErrorCleared(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( ProjectStarted value)  started,required TResult Function( ProjectsUpdated value)  projectsUpdated,required TResult Function( ProjectsCreateRequested value)  createRequested,required TResult Function( ProjectsDeleteRequested value)  deleteRequested,required TResult Function( ProjectsActionErrorCleared value)  actionErrorCleared,}){
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( ProjectStarted value)  started,required TResult Function( ProjectsUpdated value)  projectsUpdated,required TResult Function( ProjectsCreateRequested value)  createRequested,required TResult Function( ProjectsDeleteRequested value)  deleteRequested,required TResult Function( ProjectsUpdateRequested value)  updateRequested,required TResult Function( ProjectsActionErrorCleared value)  actionErrorCleared,}){
 final _that = this;
 switch (_that) {
 case ProjectStarted():
 return started(_that);case ProjectsUpdated():
 return projectsUpdated(_that);case ProjectsCreateRequested():
 return createRequested(_that);case ProjectsDeleteRequested():
-return deleteRequested(_that);case ProjectsActionErrorCleared():
+return deleteRequested(_that);case ProjectsUpdateRequested():
+return updateRequested(_that);case ProjectsActionErrorCleared():
 return actionErrorCleared(_that);}
 }
 /// A variant of `map` that fallback to returning `null`.
@@ -103,14 +105,15 @@ return actionErrorCleared(_that);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( ProjectStarted value)?  started,TResult? Function( ProjectsUpdated value)?  projectsUpdated,TResult? Function( ProjectsCreateRequested value)?  createRequested,TResult? Function( ProjectsDeleteRequested value)?  deleteRequested,TResult? Function( ProjectsActionErrorCleared value)?  actionErrorCleared,}){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( ProjectStarted value)?  started,TResult? Function( ProjectsUpdated value)?  projectsUpdated,TResult? Function( ProjectsCreateRequested value)?  createRequested,TResult? Function( ProjectsDeleteRequested value)?  deleteRequested,TResult? Function( ProjectsUpdateRequested value)?  updateRequested,TResult? Function( ProjectsActionErrorCleared value)?  actionErrorCleared,}){
 final _that = this;
 switch (_that) {
 case ProjectStarted() when started != null:
 return started(_that);case ProjectsUpdated() when projectsUpdated != null:
 return projectsUpdated(_that);case ProjectsCreateRequested() when createRequested != null:
 return createRequested(_that);case ProjectsDeleteRequested() when deleteRequested != null:
-return deleteRequested(_that);case ProjectsActionErrorCleared() when actionErrorCleared != null:
+return deleteRequested(_that);case ProjectsUpdateRequested() when updateRequested != null:
+return updateRequested(_that);case ProjectsActionErrorCleared() when actionErrorCleared != null:
 return actionErrorCleared(_that);case _:
   return null;
 
@@ -128,13 +131,14 @@ return actionErrorCleared(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( String userId)?  started,TResult Function( Either<Failure, List<ProjectEntity>> result)?  projectsUpdated,TResult Function( String name,  String? description,  String colorHex)?  createRequested,TResult Function( ProjectEntity project)?  deleteRequested,TResult Function()?  actionErrorCleared,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( String userId)?  started,TResult Function( Either<Failure, List<ProjectEntity>> result)?  projectsUpdated,TResult Function( String name,  String? description,  String colorHex)?  createRequested,TResult Function( ProjectEntity project)?  deleteRequested,TResult Function( ProjectEntity project,  String name,  String? description,  String colorHex)?  updateRequested,TResult Function()?  actionErrorCleared,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case ProjectStarted() when started != null:
 return started(_that.userId);case ProjectsUpdated() when projectsUpdated != null:
 return projectsUpdated(_that.result);case ProjectsCreateRequested() when createRequested != null:
 return createRequested(_that.name,_that.description,_that.colorHex);case ProjectsDeleteRequested() when deleteRequested != null:
-return deleteRequested(_that.project);case ProjectsActionErrorCleared() when actionErrorCleared != null:
+return deleteRequested(_that.project);case ProjectsUpdateRequested() when updateRequested != null:
+return updateRequested(_that.project,_that.name,_that.description,_that.colorHex);case ProjectsActionErrorCleared() when actionErrorCleared != null:
 return actionErrorCleared();case _:
   return orElse();
 
@@ -153,13 +157,14 @@ return actionErrorCleared();case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( String userId)  started,required TResult Function( Either<Failure, List<ProjectEntity>> result)  projectsUpdated,required TResult Function( String name,  String? description,  String colorHex)  createRequested,required TResult Function( ProjectEntity project)  deleteRequested,required TResult Function()  actionErrorCleared,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( String userId)  started,required TResult Function( Either<Failure, List<ProjectEntity>> result)  projectsUpdated,required TResult Function( String name,  String? description,  String colorHex)  createRequested,required TResult Function( ProjectEntity project)  deleteRequested,required TResult Function( ProjectEntity project,  String name,  String? description,  String colorHex)  updateRequested,required TResult Function()  actionErrorCleared,}) {final _that = this;
 switch (_that) {
 case ProjectStarted():
 return started(_that.userId);case ProjectsUpdated():
 return projectsUpdated(_that.result);case ProjectsCreateRequested():
 return createRequested(_that.name,_that.description,_that.colorHex);case ProjectsDeleteRequested():
-return deleteRequested(_that.project);case ProjectsActionErrorCleared():
+return deleteRequested(_that.project);case ProjectsUpdateRequested():
+return updateRequested(_that.project,_that.name,_that.description,_that.colorHex);case ProjectsActionErrorCleared():
 return actionErrorCleared();}
 }
 /// A variant of `when` that fallback to returning `null`
@@ -174,13 +179,14 @@ return actionErrorCleared();}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( String userId)?  started,TResult? Function( Either<Failure, List<ProjectEntity>> result)?  projectsUpdated,TResult? Function( String name,  String? description,  String colorHex)?  createRequested,TResult? Function( ProjectEntity project)?  deleteRequested,TResult? Function()?  actionErrorCleared,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( String userId)?  started,TResult? Function( Either<Failure, List<ProjectEntity>> result)?  projectsUpdated,TResult? Function( String name,  String? description,  String colorHex)?  createRequested,TResult? Function( ProjectEntity project)?  deleteRequested,TResult? Function( ProjectEntity project,  String name,  String? description,  String colorHex)?  updateRequested,TResult? Function()?  actionErrorCleared,}) {final _that = this;
 switch (_that) {
 case ProjectStarted() when started != null:
 return started(_that.userId);case ProjectsUpdated() when projectsUpdated != null:
 return projectsUpdated(_that.result);case ProjectsCreateRequested() when createRequested != null:
 return createRequested(_that.name,_that.description,_that.colorHex);case ProjectsDeleteRequested() when deleteRequested != null:
-return deleteRequested(_that.project);case ProjectsActionErrorCleared() when actionErrorCleared != null:
+return deleteRequested(_that.project);case ProjectsUpdateRequested() when updateRequested != null:
+return updateRequested(_that.project,_that.name,_that.description,_that.colorHex);case ProjectsActionErrorCleared() when actionErrorCleared != null:
 return actionErrorCleared();case _:
   return null;
 
@@ -451,6 +457,87 @@ class _$ProjectsDeleteRequestedCopyWithImpl<$Res>
   return _then(ProjectsDeleteRequested(
 project: null == project ? _self.project : project // ignore: cast_nullable_to_non_nullable
 as ProjectEntity,
+  ));
+}
+
+/// Create a copy of ProjectsEvent
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$ProjectEntityCopyWith<$Res> get project {
+  
+  return $ProjectEntityCopyWith<$Res>(_self.project, (value) {
+    return _then(_self.copyWith(project: value));
+  });
+}
+}
+
+/// @nodoc
+
+
+class ProjectsUpdateRequested implements ProjectsEvent {
+  const ProjectsUpdateRequested({required this.project, required this.name, this.description, required this.colorHex});
+  
+
+ final  ProjectEntity project;
+ final  String name;
+ final  String? description;
+ final  String colorHex;
+
+/// Create a copy of ProjectsEvent
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$ProjectsUpdateRequestedCopyWith<ProjectsUpdateRequested> get copyWith => _$ProjectsUpdateRequestedCopyWithImpl<ProjectsUpdateRequested>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ProjectsUpdateRequested&&(identical(other.project, project) || other.project == project)&&(identical(other.name, name) || other.name == name)&&(identical(other.description, description) || other.description == description)&&(identical(other.colorHex, colorHex) || other.colorHex == colorHex));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,project,name,description,colorHex);
+
+@override
+String toString() {
+  return 'ProjectsEvent.updateRequested(project: $project, name: $name, description: $description, colorHex: $colorHex)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $ProjectsUpdateRequestedCopyWith<$Res> implements $ProjectsEventCopyWith<$Res> {
+  factory $ProjectsUpdateRequestedCopyWith(ProjectsUpdateRequested value, $Res Function(ProjectsUpdateRequested) _then) = _$ProjectsUpdateRequestedCopyWithImpl;
+@useResult
+$Res call({
+ ProjectEntity project, String name, String? description, String colorHex
+});
+
+
+$ProjectEntityCopyWith<$Res> get project;
+
+}
+/// @nodoc
+class _$ProjectsUpdateRequestedCopyWithImpl<$Res>
+    implements $ProjectsUpdateRequestedCopyWith<$Res> {
+  _$ProjectsUpdateRequestedCopyWithImpl(this._self, this._then);
+
+  final ProjectsUpdateRequested _self;
+  final $Res Function(ProjectsUpdateRequested) _then;
+
+/// Create a copy of ProjectsEvent
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? project = null,Object? name = null,Object? description = freezed,Object? colorHex = null,}) {
+  return _then(ProjectsUpdateRequested(
+project: null == project ? _self.project : project // ignore: cast_nullable_to_non_nullable
+as ProjectEntity,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
+as String,description: freezed == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
+as String?,colorHex: null == colorHex ? _self.colorHex : colorHex // ignore: cast_nullable_to_non_nullable
+as String,
   ));
 }
 

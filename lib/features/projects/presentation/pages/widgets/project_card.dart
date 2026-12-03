@@ -9,6 +9,7 @@ class ProjectCard extends StatelessWidget {
   final String currentUserId;
   final VoidCallback onTap;
   final VoidCallback onDelete;
+  final VoidCallback onEdit;
 
   const ProjectCard({
     super.key,
@@ -16,6 +17,7 @@ class ProjectCard extends StatelessWidget {
     required this.currentUserId,
     required this.onTap,
     required this.onDelete,
+    required this.onEdit,
   });
 
   Color get _accent {
@@ -26,8 +28,9 @@ class ProjectCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    // Domain rule drives the UI: only the owner sees the delete option.
+    // Domain rules drive the UI: owner sees delete, owner/admin sees edit.
     final canDelete = project.canDelete(currentUserId);
+    final canEdit = project.canManageMembers(currentUserId);
 
     return Material(
       color: theme.colorScheme.surface,
@@ -108,27 +111,40 @@ class ProjectCard extends StatelessWidget {
                 ),
               ),
 
-              if (canDelete)
+              if (canDelete || canEdit)
                 PopupMenuButton<String>(
                   icon: Icon(Icons.more_vert,
                       color: theme.colorScheme.onSurfaceVariant),
                   onSelected: (value) {
                     if (value == 'delete') onDelete();
+                    if (value == 'edit') onEdit();
                   },
                   itemBuilder: (_) => [
-                    PopupMenuItem(
-                      value: 'delete',
-                      child: Row(
-                        children: [
-                          Icon(Icons.delete_outline,
-                              size: 20, color: theme.colorScheme.error),
-                          const SizedBox(width: 10),
-                          Text('Delete',
-                              style:
-                              TextStyle(color: theme.colorScheme.error)),
-                        ],
+                    if (canEdit)
+                      const PopupMenuItem(
+                        value: 'edit',
+                        child: Row(
+                          children: [
+                            Icon(Icons.edit_outlined, size: 20),
+                            SizedBox(width: 10),
+                            Text('Edit'),
+                          ],
+                        ),
                       ),
-                    ),
+                    if (canDelete)
+                      PopupMenuItem(
+                        value: 'delete',
+                        child: Row(
+                          children: [
+                            Icon(Icons.delete_outline,
+                                size: 20, color: theme.colorScheme.error),
+                            const SizedBox(width: 10),
+                            Text('Delete',
+                                style:
+                                TextStyle(color: theme.colorScheme.error)),
+                          ],
+                        ),
+                      ),
                   ],
                 ),
             ],

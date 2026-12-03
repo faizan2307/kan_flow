@@ -82,6 +82,10 @@ abstract class NotificationRepository {
     required String userId,
     required String notificationId,
   });
+
+  /// Marks every currently-unread notification in the feed as read, in one
+  /// batched write.
+  Future<Either<Failure, Unit>> markAllAsRead({required String userId});
 }
 
 
@@ -159,4 +163,22 @@ abstract class MarkNotificationReadParams with _$MarkNotificationReadParams {
     required String userId,
     required String notificationId,
   }) = _MarkNotificationReadParams;
+}
+
+class MarkAllNotificationsReadUseCase
+    implements UseCase<Unit, MarkAllNotificationsReadParams> {
+  final NotificationRepository repository;
+  const MarkAllNotificationsReadUseCase({required this.repository});
+
+  @override
+  Future<Either<Failure, Unit>> call(MarkAllNotificationsReadParams params) {
+    return repository.markAllAsRead(userId: params.userId);
+  }
+}
+
+@freezed
+abstract class MarkAllNotificationsReadParams
+    with _$MarkAllNotificationsReadParams {
+  const factory MarkAllNotificationsReadParams({required String userId}) =
+      _MarkAllNotificationsReadParams;
 }

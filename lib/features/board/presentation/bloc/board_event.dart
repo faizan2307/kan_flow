@@ -35,11 +35,19 @@ sealed class BoardEvent with _$BoardEvent {
     DateTime? dueDate,
   }) = BoardCreateTaskRequested;
 
+  const factory BoardEvent.updateTaskRequested({
+    required String taskId,
+    required String title,
+    String? description,
+    @Default(TaskPriority.medium) TaskPriority priority,
+    DateTime? dueDate,
+  }) = BoardUpdateTaskRequested;
+
   const factory BoardEvent.deleteTaskRequested({
     required String taskId,
   }) = BoardDeleteTaskRequested;
 
-  // ── NEW: assignment ──
+  // ── assignment ──
 
   /// member == null -> unassign.
   const factory BoardEvent.assignTaskRequested({
@@ -47,6 +55,7 @@ sealed class BoardEvent with _$BoardEvent {
     ProjectMemberEntity? member,
   }) = BoardAssignTaskRequested;
 
+  // ── member management (board screen owns the members sheet) ──
 
   const factory BoardEvent.addMemberRequested({
     required String email,
@@ -56,6 +65,22 @@ sealed class BoardEvent with _$BoardEvent {
   const factory BoardEvent.removeMemberRequested({
     required ProjectMemberEntity member,
   }) = BoardRemoveMemberRequested;
+
+  // ── column management ──
+
+  const factory BoardEvent.createColumnRequested({
+    required String name,
+    @Default('#94A3B8') String colorHex,
+  }) = BoardCreateColumnRequested;
+
+  const factory BoardEvent.renameColumnRequested({
+    required String columnId,
+    required String name,
+  }) = BoardRenameColumnRequested;
+
+  const factory BoardEvent.deleteColumnRequested({
+    required String columnId,
+  }) = BoardDeleteColumnRequested;
 
   const factory BoardEvent.actionErrorCleared() = BoardActionErrorCleared;
 }

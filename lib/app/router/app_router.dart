@@ -1,17 +1,21 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:kan_flow/features/auth/presentation/bloc/auth_bloc.dart';
 
 import '../../core/di/injection_container.dart';
+import '../../features/auth/domain/entities/user_entity.dart';
 import '../../features/auth/presentation/bloc/auth_state.dart';
+import '../../features/auth/presentation/pages/forgot_password_page.dart';
 import '../../features/auth/presentation/pages/login_page.dart';
 import '../../features/auth/presentation/pages/register_page.dart';
 import '../../features/auth/presentation/pages/splash.dart';
 import '../../features/board/presentation/bloc/board_bloc.dart';
+import '../../features/board/presentation/bloc/board_event.dart';
 import '../../features/board/presentation/pages/board_page.dart';
 import '../../features/notifications/presentation/bloc/notifications_bloc.dart';
-import '../../features/projects/presentation/bloc/board_event.dart';
 import '../../features/projects/presentation/bloc/projects_bloc.dart';
 import '../../features/projects/presentation/bloc/projects_event.dart';
 import '../../features/projects/presentation/pages/projects_page.dart';
@@ -19,14 +23,13 @@ import '../../features/projects/presentation/pages/projects_page.dart';
 /// Wraps a [Stream] so go_router re-evaluates `redirect` whenever the stream
 /// (here: the AuthBloc state stream) emits. This is the bridge between BLoC
 /// state and navigation.
-
 class GoRouterRefreshStream extends ChangeNotifier {
   GoRouterRefreshStream(Stream<dynamic> stream) {
     notifyListeners();
     _subscription = stream.asBroadcastStream().listen((_) => notifyListeners());
   }
 
-  late final dynamic _subscription;
+  late final StreamSubscription<dynamic> _subscription;
 
   @override
   void dispose() {
@@ -47,7 +50,8 @@ GoRouter buildRouter(AuthBloc authBloc) {
       final onSplash = state.matchedLocation == '/splash';
       final loggingIn = state.matchedLocation == '/login';
       final registering = state.matchedLocation == '/register';
-      final onAuthScreen = loggingIn || registering;
+      final resettingPassword = state.matchedLocation == '/forgot-password';
+      final onAuthScreen = loggingIn || registering || resettingPassword;
       if (authState is AuthInitial) {
         return onSplash ? null : '/splash';
       }
@@ -76,8 +80,10 @@ GoRouter buildRouter(AuthBloc authBloc) {
       ),
       GoRoute(
         path: '/login',
-        builder: (context, state) =>
-            LoginPage(onNavigateToRegister: () => context.push('/register')),
+        builder: (context, state) => LoginPage(
+          onNavigateToRegister: () => context.push('/register'),
+          onNavigateToForgotPassword: () => context.push('/forgot-password'),
+        ),
       ),
       GoRoute(
         path: '/register',
@@ -85,11 +91,17 @@ GoRouter buildRouter(AuthBloc authBloc) {
             RegisterPage(onNavigateToLogin: () => context.go('/login')),
       ),
       GoRoute(
+        path: '/forgot-password',
+        builder: (context, state) =>
+            ForgotPasswordPage(onDone: () => context.pop()),
+      ),
+      GoRoute(
         path: '/home',
         builder: (context, state) {
-          final authState = context.read<AuthBloc>().state;
-          final user =
-              (authState as Authenticated).entity;
+          final user = _authenticatedUser(context);
+          // Momentary race between an auth transition and the redirect
+          // above re-running — show the splash rather than crash.
+          if (user == null) return const SplashPage();
 
           return MultiBlocProvider(
             providers: [
@@ -103,7 +115,6 @@ GoRouter buildRouter(AuthBloc authBloc) {
                 create: (_) =>
                     sl<ProjectsBloc>(param1: user)
                       ..add(ProjectsEvent.started(userId: user.id)),
-                // child: const ProjectsPage(),
               ),
             ],
             child: const ProjectsPage(),
@@ -117,8 +128,8 @@ GoRouter buildRouter(AuthBloc authBloc) {
           // Project name passed as extra to avoid a re-fetch just for the title.
           final projectName = (state.extra as String?) ?? 'Board';
 
-          final authState = context.read<AuthBloc>().state;
-          final user = (authState as Authenticated).entity;
+          final user = _authenticatedUser(context);
+          if (user == null) return const SplashPage();
 
           return BlocProvider(
             create: (_) =>
@@ -130,4 +141,11 @@ GoRouter buildRouter(AuthBloc authBloc) {
       ),
     ],
   );
+}
+
+/// The currently signed-in user, or null if the auth state isn't
+/// [Authenticated] right now (see the redirect races noted above).
+UserEntity? _authenticatedUser(BuildContext context) {
+  final state = context.read<AuthBloc>().state;
+  return state is Authenticated ? state.entity : null;
 }

@@ -4,7 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../board/presentation/bloc/board_bloc.dart';
 import '../../../../board/presentation/bloc/board_state.dart';
 import '../../../domain/entities/project_entity.dart';
-import '../../bloc/board_event.dart';
+import 'package:kan_flow/features/board/presentation/bloc/board_event.dart';
 
 
 

@@ -4,5 +4,10 @@
 <dict>
 	<key>com.apple.security.app-sandbox</key>
 	<true/>
+	<!-- Firebase (Auth/Firestore/Messaging) and Google Sign-In all make
+	     outbound HTTPS calls; without this the sandboxed macOS app cannot
+	     reach the network at all and every call silently times out. -->
+	<key>com.apple.security.network.client</key>
+	<true/>
 </dict>
 </plist>

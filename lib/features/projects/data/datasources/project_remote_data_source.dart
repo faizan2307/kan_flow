@@ -24,6 +24,7 @@ abstract class ProjectRemoteDataSource {
     required String projectId,
     String? name,
     String? description,
+    bool clearDescription = false,
     String? colorHex,
   });
 
@@ -216,12 +217,16 @@ class ProjectRemoteDataSourceImpl implements ProjectRemoteDataSource {
     required String projectId,
     String? name,
     String? description,
+    bool clearDescription = false,
     String? colorHex,
   }) async {
     try {
       final updates = <String, dynamic>{
         if (name != null) 'name': name,
-        if (description != null) 'description': description,
+        if (clearDescription)
+          'description': FieldValue.delete()
+        else if (description != null)
+          'description': description,
         if (colorHex != null) 'colorHex': colorHex,
         'updatedAt': FieldValue.serverTimestamp(),
       };

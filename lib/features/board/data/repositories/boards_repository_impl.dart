@@ -118,10 +118,12 @@ class BoardRepositoryImpl implements BoardRepository {
     required String taskId,
     String? title,
     String? description,
+    bool clearDescription = false,
     TaskPriority? priority,
     String? assignedToId,
     String? assignedToName,
     DateTime? dueDate,
+    bool clearDueDate = false,
   }) async {
     if (!await networkInfo.isConnected) {
       return const Left(NetworkFailure());
@@ -132,7 +134,10 @@ class BoardRepositoryImpl implements BoardRepository {
         taskId: taskId,
         updates: {
           if (title != null) 'title': title,
-          if (description != null) 'description': description,
+          if (clearDescription)
+            'description': FieldValue.delete()
+          else if (description != null)
+            'description': description,
           if (priority != null) 'priority': priority.toFirestoreString(),
           if (assignedToId != null)
             'assignedToId':
@@ -140,7 +145,10 @@ class BoardRepositoryImpl implements BoardRepository {
           if (assignedToName != null)
             'assignedToName':
             assignedToName.isEmpty ? FieldValue.delete() : assignedToName,
-          if (dueDate != null) 'dueDate': dueDate,
+          if (clearDueDate)
+            'dueDate': FieldValue.delete()
+          else if (dueDate != null)
+            'dueDate': dueDate,
         },
       );
       return Right(model.toEntity());
