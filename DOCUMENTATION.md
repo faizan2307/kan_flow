@@ -129,6 +129,12 @@ errors:
    );
    ```
 
+3. `lib/features/auth/presentation/pages/login_page.dart` — on web, `GoogleSignIn.authenticate()`
+   is unsupported (throws `UnimplementedError`). Instead, the page renders the web GSI button via
+   `GoogleSignInPlugin.renderButton()` and subscribes to `GoogleSignIn.instance.authenticationEvents`
+   to receive the `idToken`, which is then exchanged with Firebase via `signInWithCredential`.
+   Mobile flow (email/password + Google via `authenticate()`) is unchanged.
+
 ### White-Screen Fixes (Web)
 
 All Firebase/notification code paths that crash on web are guarded with `kIsWeb`:
@@ -276,6 +282,7 @@ widget tests.
 |---------|-------|-----|
 | White screen on web | Missing Google Sign-In client ID meta tag | Add `<meta name="google-signin-client_id">` to `web/index.html` |
 | `"serverClientId is not supported on Web"` | `google_sign_in_web` rejects non-null `serverClientId` | Pass `serverClientId: null` on web (see `lib/main.dart`) |
+| `origin_mismatch` (Error 400) on Google Sign-In | Localhost isn't registered as an authorized origin in Google Cloud Console | In GCP Console → APIs & Services → Credentials → edit your OAuth client → add `http://localhost:<port>` (and your production domain) under **Authorized JavaScript origins** |
 | FCM service worker MIME error on localhost | Rewrite rules serve `index.html` for `firebase-messaging-sw.js` | FCM init is skipped on web (guarded by `kIsWeb`) |
 | `Undefined name 'kIsWeb'` | Missing import | `import 'package:flutter/foundation.dart' show kIsWeb;` |
 | No access control on Firestore | Rules not deployed | `firebase deploy --only firestore:rules` |
